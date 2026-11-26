@@ -1,0 +1,1179 @@
+{
+ "admissions2026": {
+  "slug": "admissions2026",
+  "label": "",
+  "depts": [],
+  "form": {
+   "type": "npf",
+   "key": "9dcbddc3b788d64381b2ef18628d2f39",
+   "height": "570px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "aerospace": {
+  "slug": "aerospace",
+  "label": "Aerospace Engineering",
+  "depts": [
+   "Aerospace Engineering"
+  ],
+  "form": {
+   "type": "otp",
+   "dept": "Aerospace Engineering"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    }
+   ],
+   "noscript": ""
+  },
+  "faqs": [
+   {
+    "q": "What is the scope of Aerospace Engineering?",
+    "a": "Aerospace engineers work in aircraft design, spacecraft systems, defense organizations (ISRO, DRDO, HAL), aviation companies, and research institutions."
+   },
+   {
+    "q": "What facilities are available for Aerospace students?",
+    "a": "Advanced wind tunnels, CAD/CAM labs, flight simulators, propulsion labs, and workshops with modern manufacturing equipment."
+   },
+   {
+    "q": "Are there internship opportunities with ISRO or DRDO?",
+    "a": "Yes, our students regularly get internship opportunities with ISRO, DRDO, HAL, NAL, and private aerospace companies through our industry partnerships."
+   },
+   {
+    "q": "What subjects are covered in Aerospace Engineering?",
+    "a": "Aerodynamics, Aircraft Structures, Propulsion Systems, Flight Mechanics, Avionics, Space Technology, and Computational Fluid Dynamics among others."
+   }
+  ],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "arts": {
+  "slug": "arts",
+  "label": "BA/MA",
+  "depts": [
+   "Humanities & Social Sciences"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "0fbd2a389052cbcbd8ba56e626b93a46",
+   "height": "400px"
+  },
+  "track": {
+   "scripts": [],
+   "noscript": ""
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "bba": {
+  "slug": "bba",
+  "label": "BBA",
+  "depts": [
+   "Management"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "78335019ab8e3446d0aa0205f5c920f3",
+   "height": "590px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track', 'LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "biotech": {
+  "slug": "biotech",
+  "label": "Biotechnology",
+  "depts": [
+   "Biotechnology"
+  ],
+  "form": {
+   "type": "otp",
+   "dept": "Biotechnology"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    }
+   ],
+   "noscript": ""
+  },
+  "faqs": [
+   {
+    "q": "What are the eligibility criteria for B.Tech Biotechnology?",
+    "a": "Candidates should have passed 10+2 with Physics, Chemistry, and Mathematics/Biology with minimum 50% marks. Admission is through GECET or other national/state level entrance exams."
+   },
+   {
+    "q": "What are the career opportunities after Biotechnology?",
+    "a": "Graduates can work in pharmaceutical companies, research laboratories, healthcare institutions, biotech firms, food processing industries, and environmental agencies. Research and higher studies opportunities are also available."
+   },
+   {
+    "q": "Does the program include practical training and internships?",
+    "a": "Yes, our Biotechnology program includes extensive laboratory work, industry visits, and mandatory internships with leading biotech and pharmaceutical companies."
+   },
+   {
+    "q": "What facilities are available for Biotechnology students?",
+    "a": "State-of-the-art laboratories with modern equipment, research facilities, microbiology labs, genetic engineering labs, and access to industry-standard software and tools."
+   }
+  ],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "civil": {
+  "slug": "civil",
+  "label": "Civil Engineering",
+  "depts": [
+   "Civil Engineering"
+  ],
+  "form": {
+   "type": "otp",
+   "dept": "Civil Engineering"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [
+   {
+    "q": "What are the career options in Civil Engineering?",
+    "a": "Construction companies, infrastructure development, government departments (PWD, CPWD), consultancy firms, project management, and research in structural engineering and urban planning."
+   },
+   {
+    "q": "What practical training is provided?",
+    "a": "Surveying camps, site visits to major construction projects, internships with leading construction companies, and hands-on training in labs for concrete testing, soil mechanics, and CAD."
+   },
+   {
+    "q": "Are there opportunities for higher studies and research?",
+    "a": "Yes, students can pursue M.Tech in various specializations, PhD programs, and international collaborations for research in sustainable construction and smart cities."
+   },
+   {
+    "q": "What software will I learn?",
+    "a": "AutoCAD, STAAD Pro, ETABS, Revit, ANSYS, and other industry-standard civil engineering software for design and analysis."
+   }
+  ],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track', 'LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "commerce": {
+  "slug": "commerce",
+  "label": "Commerce",
+  "depts": [
+   "Commerce"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "167c76b737c74f24afb6bcd69c713875",
+   "height": "590px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "computer-application": {
+  "slug": "computer-application",
+  "label": "BCA/MCA",
+  "depts": [
+   "Computer Applications"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "1049d8658514925adaa25c89f833bb54",
+   "height": "590px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track', 'LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "cse": {
+  "slug": "cse",
+  "label": "B.Tech CSE",
+  "depts": [
+   "Computer Science Engineering"
+  ],
+  "form": {
+   "type": "otp",
+   "dept": "Computer Science Engineering"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [
+   {
+    "q": "What specializations are available in CSE?",
+    "a": "We offer specializations in AI & ML, Data Science, Cyber Security, Cloud Computing, IoT, and Blockchain Technology."
+   },
+   {
+    "q": "What is the placement record for CSE graduates?",
+    "a": "CSE graduates have excellent placement records with top companies like Microsoft, Amazon, Google, TCS, Infosys, and many startups. Average package ranges from 6-8 LPA with highest going up to 40+ LPA."
+   },
+   {
+    "q": "Are there research opportunities in CSE?",
+    "a": "Yes, students can participate in research projects, publish papers, and work with faculty on cutting-edge technologies in AI, ML, cybersecurity, and other emerging fields."
+   },
+   {
+    "q": "What coding languages will I learn?",
+    "a": "Students learn C, C++, Java, Python, JavaScript, and other modern programming languages. Focus is also on data structures, algorithms, and problem-solving skills."
+   }
+  ],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track', 'LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "ece": {
+  "slug": "ece",
+  "label": "B.Tech ECE",
+  "depts": [
+   "Electronics & Communication Engineering"
+  ],
+  "form": {
+   "type": "otp",
+   "dept": "Electronics & Communication Engineering"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    }
+   ],
+   "noscript": ""
+  },
+  "faqs": [
+   {
+    "q": "What is the difference between ECE and EEE?",
+    "a": "ECE focuses on electronics, communication systems, signal processing, and embedded systems, while EEE deals with electrical power systems, machines, and control systems."
+   },
+   {
+    "q": "What are the placement opportunities?",
+    "a": "ECE graduates are recruited by telecom companies, electronics manufacturers, IT firms, embedded systems companies, and semiconductor industries with competitive packages."
+   },
+   {
+    "q": "What technologies will I learn?",
+    "a": "VLSI Design, Embedded Systems, IoT, Wireless Communication, Digital Signal Processing, Microcontrollers, and PCB design."
+   },
+   {
+    "q": "Are there research opportunities in ECE?",
+    "a": "Yes, research opportunities in 5G/6G technologies, IoT, VLSI, signal processing, communication systems, and semiconductor devices."
+   }
+  ],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "ee": {
+  "slug": "ee",
+  "label": "Electrical Engineering",
+  "depts": [
+   "Electrical Engineering"
+  ],
+  "form": {
+   "type": "otp",
+   "dept": "Electrical Engineering"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    }
+   ],
+   "noscript": ""
+  },
+  "faqs": [
+   {
+    "q": "What are the job opportunities for Electrical Engineers?",
+    "a": "Power generation and distribution companies, manufacturing industries, automation firms, renewable energy sector, railways, and government organizations like NTPC, BHEL, and Power Grid."
+   },
+   {
+    "q": "What specializations are available?",
+    "a": "Power Systems, Control Systems, Power Electronics, Renewable Energy, Electric Vehicles, and Smart Grid Technologies."
+   },
+   {
+    "q": "Is there focus on renewable energy?",
+    "a": "Yes, we have dedicated courses and labs for solar energy, wind energy, and other renewable energy technologies, preparing students for the green energy transition."
+   },
+   {
+    "q": "What lab facilities are available?",
+    "a": "Power electronics lab, electrical machines lab, control systems lab, renewable energy lab, PLC lab, and high voltage lab with modern equipment."
+   }
+  ],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "engineering": {
+  "slug": "engineering",
+  "label": "Engineering",
+  "depts": [
+   "Computer Science Engineering",
+   "Aerospace Engineering",
+   "Biotechnology",
+   "Civil Engineering",
+   "Electrical Engineering",
+   "Electronics & Communication Engineering",
+   "Mechanical Engineering"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "647dfd393e579010dd9bd66042418067",
+   "height": "590px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n  gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "gehu": {
+  "slug": "gehu",
+  "label": "",
+  "depts": [],
+  "form": {
+   "type": "otp",
+   "dept": ""
+  },
+  "track": {
+   "scripts": [],
+   "noscript": ""
+  },
+  "faqs": [],
+  "thankyou": null
+ },
+ "health": {
+  "slug": "health",
+  "label": "Health Sciences",
+  "depts": [
+   "Paramedical",
+   "Nursing"
+  ],
+  "form": {
+   "type": "otp",
+   "dept": ""
+  },
+  "track": {
+   "scripts": [],
+   "noscript": ""
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "hotelmanagement": {
+  "slug": "hotelmanagement",
+  "label": "Hotel Management",
+  "depts": [
+   "Hospitality Management"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "e0622a510e7e2f0f3d8f555bbb9979ff",
+   "height": "590px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track', 'LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "international": {
+  "slug": "international",
+  "label": "International",
+  "depts": [
+   "International"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "ffc50395b75a3dd4b79183d958830b6d",
+   "height": "500px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track', 'LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "law": {
+  "slug": "law",
+  "label": "Law",
+  "depts": [
+   "Law"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "d790ca2b3422ebe14c4e2fdb04238c65",
+   "height": "590px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track','LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "mba": {
+  "slug": "mba",
+  "label": "MBA",
+  "depts": [
+   "Managements"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "cfeba00db1c68a1bcb17f6659bbe6a71",
+   "height": "590px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track', 'LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "me": {
+  "slug": "me",
+  "label": "Mechanical Engineering",
+  "depts": [
+   "Mechanical Engineering"
+  ],
+  "form": {
+   "type": "otp",
+   "dept": "Mechanical Engineering"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    }
+   ],
+   "noscript": ""
+  },
+  "faqs": [
+   {
+    "q": "What are the core subjects in Mechanical Engineering?",
+    "a": "Thermodynamics, Fluid Mechanics, Manufacturing Processes, Machine Design, Heat Transfer, CAD/CAM, Automobile Engineering, and Robotics."
+   },
+   {
+    "q": "What are the placement opportunities?",
+    "a": "Automobile companies, manufacturing industries, aerospace, oil and gas, HVAC companies, robotics firms, and core engineering companies recruit our ME graduates."
+   },
+   {
+    "q": "What practical training is provided?",
+    "a": "Workshops on CNC machines, 3D printing, welding, casting, machine shops, CAD/CAM labs, and mandatory industrial training with leading manufacturing companies."
+   },
+   {
+    "q": "Can I specialize in automobile or robotics?",
+    "a": "Yes, we offer electives and specializations in Automobile Engineering, Robotics and Automation, Thermal Engineering, and Manufacturing Technology."
+   }
+  ],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});"
+    }
+   ],
+   "noscript": ""
+  }
+ },
+ "nepal": {
+  "slug": "nepal",
+  "label": "",
+  "depts": [],
+  "form": {
+   "type": "npf",
+   "key": "7acfb526ff5172d20f7758db6892c942",
+   "height": "500px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "online": {
+  "slug": "online",
+  "label": "Online",
+  "depts": [
+   "Online"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "3f94da5564e267a267bde3f73ab46985",
+   "height": "590px"
+  },
+  "track": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n    gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    },
+    {
+     "code": "!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '248650016295389');\nfbq('track', 'PageView');"
+    },
+    {
+     "code": "var npf_d='https://apply.geu.ac.in';\n                    var npf_c='6861';\n                    var npf_m='1';\n                    var s=document.createElement(\"script\");\n                    s.type=\"text/javascript\";\n                    s.async=true;\n                    s.src=\"https://track.nopaperforms.com/js/track.js\";\n                    document.body.appendChild(s);"
+    },
+    {
+     "code": "gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\nfbq('track', 'LP_Leads');"
+    }
+   ],
+   "noscript": "<noscript><img height=\"1\" width=\"1\" style=\"display:none\"\nsrc=\"https://www.facebook.com/tr?id=248650016295389&ev=PageView&noscript=1\"\n/></noscript>"
+  }
+ },
+ "science": {
+  "slug": "science",
+  "label": "Science",
+  "depts": [
+   "Biosciences",
+   "Microbiology",
+   "Food Science & Technology",
+   "Allied Sciences",
+   "Earth Sciences"
+  ],
+  "form": {
+   "type": "npf",
+   "key": "0fbd2a389052cbcbd8ba56e626b93a46",
+   "height": "400px"
+  },
+  "track": {
+   "scripts": [],
+   "noscript": ""
+  },
+  "faqs": [],
+  "thankyou": {
+   "scripts": [
+    {
+     "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-NV8M5F4');"
+    },
+    {
+     "src": "https://www.googletagmanager.com/gtag/js?id=G-113RL48ZLX"
+    },
+    {
+     "code": "window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-113RL48ZLX');\n      gtag('config', 'AW-823971696');"
+    },
+    {
+     "code": "window.addEventListener('load', function(){ \n    if (window.location.pathname.includes('/thankyou.html')) {\n      gtag('event', 'conversion', {'send_to': 'AW-823971696/_vxmCMSb05QBEPCe84gD'});\n    }\n  });"
+    }
+   ],
+   "noscript": ""
+  }
+ }
+}

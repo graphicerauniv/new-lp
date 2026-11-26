@@ -2027,7 +2027,8 @@
   ],
   "description": "B.Sc Cardiovascular Technology is a 3.5-year undergraduate program that prepares students to assist in the diagnosis and treatment of cardiovascular diseases. The curriculum covers cardiac anatomy and physiology, electrocardiography (ECG), echocardiography, stress testing (TMT), cardiac catheterization procedures, and advanced diagnostic techniques. Through extensive clinical training in hospitals and cardiac care centres, students develop the technical expertise required to work alongside cardiologists in delivering high-quality cardiac care. Graduates can pursue rewarding careers as cardiovascular technologists in hospitals, heart institutes, diagnostic centres, and critical care units."
 },
-{
+
+  {
     "code": "GEN_BCA_ONLINE",
     "department": "Online",
     "title": "Bachelor of Computer Application (BCA)",

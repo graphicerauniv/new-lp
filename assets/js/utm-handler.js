@@ -23,12 +23,7 @@ function getUTMParameters() {
       autoPage = parts[lpIndex + 1]; // e.g., 'cse', 'mba', 'design'
     }
   }
-  
-    pathname: pathname,
-    autoDetected: autoPage,
-    urlParam: params.get('utm_page') || params.get('page') || 'none'
-  });
-  
+
   return {
     utm_source: params.get('utm_source') || params.get('source') || 'Direct',
     utm_medium: params.get('utm_medium') || params.get('medium') || 'None',
