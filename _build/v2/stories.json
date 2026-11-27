@@ -1,0 +1,46 @@
+{
+  "_readme": "Course placement cards (720x720 artboards in assets/img/success-stories). build.js copies them to assets/v2/img/stories/<file>-{400,720}.webp. Text = what is printed on each card.",
+  "mba": [
+    ["MbaArtboard", "Dikshant Sharma", "MBA AI & DS 2023–25", "GMR", "₹15.40 L"],
+    ["MbaArtboard-copy", "Chanchal Gupta", "MBA Finance 2023–25", "BNY Mellon", "₹10.20 L"],
+    ["MbaArtboard-copy-2", "Shreya Raj", "MBA AI & DS 2023–25", "BNY Mellon", "₹10.20 L"],
+    ["MbaArtboard-copy-3", "Vanshika Kakkar", "MBA Finance 2023–25", "BNY Mellon", "₹10.20 L"],
+    ["MbaArtboard-copy-4", "Shreyansh Rohilla", "MBA Impact Finance 2023–25", "BNY Mellon", "₹10.20 L"]
+  ],
+  "mca": [
+    ["McaArtboard", "Aviral Chauhan", "MCA 2023–25", "Josh Technology Group", "₹12.00 L"],
+    ["McaArtboard-copy", "Suhani Bisht", "MCA 2023–25", "Infosys", "₹9.50 L"],
+    ["McaArtboard-copy-2", "Nikhil Jakhwal", "MCA 2023–25", "Coding Ninjas", "₹8.00 L"],
+    ["McaArtboard-copy-3", "Rahul Raj", "MCA 2023–25", "Coding Ninjas", "₹8.00 L"],
+    ["McaArtboard-copy-4", "Rishabh Juyal", "MCA 2023–25", "Coding Ninjas", "₹8.00 L"],
+    ["McaArtboard-copy-5", "Shardul Joshi", "MCA 2023–25", "Coding Ninjas", "₹8.00 L"]
+  ],
+  "btech": [
+    ["B.techArtboard", "Pradeep Rawat", "B.Tech CSE 2022–26", "Google", "₹61.36 L"],
+    ["B.techArtboard-copy", "Arshita", "B.Tech CSE 2022–26", "Google", "₹54.84 L"],
+    ["B.techArtboard-copy-2", "Shreya Mahajan", "B.Tech CSE 2022–26", "Google", "₹54.84 L"],
+    ["B.techArtboard-copy-3", "Dhruv Gupta", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-4", "Prisha Gupta", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-5", "Dev Verma", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-6", "Sneha Yadav", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-7", "Sneha", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-8", "Pragya Bhatt", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-9", "Anshika Chamoli", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-10", "Aditi Chauhan", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-11", "Rijul Jain", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-12", "Nandini Maurya", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-13", "Bhavya Aggarwal", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-14", "Anmeet Kaur", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-15", "Gokul Singh", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-16", "Jasmeet Singh", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-17", "Kajal Jha", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-18", "Karan Singh Chouhan", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-19", "Kavya Bansal", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-20", "Prakhar Tyagi", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-21", "Sarthak Sarthi", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-22", "Tanush Malhotra", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-23", "Vasu Arora", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-24", "Yash Khati", "B.Tech CSE 2022–26", "Amazon", "₹47.88 L"],
+    ["B.techArtboard-copy-26", "Yuvika Gupta", "B.Tech CSE 2022–26", "Flipkart", "₹33.52 L"]
+  ]
+}

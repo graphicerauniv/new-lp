@@ -1,311 +1,631 @@
 #!/usr/bin/env node
 /*
- * Builds every landing page (/lp/<slug>/index.html) and thank-you page (/lp/<slug>/thankyou.html)
- * from template.html (the reg (2) design) + pages.json (per-page form, tracking, programs, FAQs).
+ * Graphic Era landing pages (/lp/<slug>/) in the visit-page design (D:\CP\visitpage).
  *
- *   node _build/build.js            # build all pages
- *   node _build/build.js mba cse    # build only these
+ *   node _build/build.js mba            # build only these pages (index.html + thankyou.html)
+ *   node _build/build.js --all          # build every page in pages.json (except SKIP)
  *
- * To change shared facts/figures or layout: edit template.html, then re-run.
- * To change one page's form key, department or FAQs: edit pages.json, then re-run.
+ * Inputs
+ *   _build/pages.json        per page: label, departments, form (eduleap | npf | otp), tracking tags
+ *   _build/v2/content.json   per page copy: hero, overview, highlights, careers
+ *   _build/v2/faqs.json      per page FAQs
+ *   _build/v2/stories.json   course placement cards (MBA / MCA / B.Tech)
+ *   _build/v2/visit.html     the visit page; shared sections are cut from it unchanged
+ *   _build/v2/visit-style.css + lp-additions.css  ->  assets/v2/css/style.css
+ *   assets/etc/courses.json  programme list
+ *
+ * The old "reg (2)" builder is kept as _build/build-reg2.js (still used for gehu).
  */
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
+const V2 = path.join(__dirname, 'v2');
 const SITE = 'https://lp.geuni.in';
-const YEAR = '2027';
-const TPL = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
-const PAGES = JSON.parse(fs.readFileSync(path.join(__dirname, 'pages.json'), 'utf8'));
+const SESSION = '2027–28';
+const SKIP = ['gehu']; // Graphic Era Hill University: different institution and branding
+
+const read = (p) => fs.readFileSync(p, 'utf8');
+const PAGES = JSON.parse(read(path.join(__dirname, 'pages.json')));
+const CONTENT = JSON.parse(read(path.join(V2, 'content.json')));
+const FAQS = JSON.parse(read(path.join(V2, 'faqs.json')));
+const STORIES = JSON.parse(read(path.join(V2, 'stories.json')));
+const COURSES = JSON.parse(read(path.join(ROOT, 'assets', 'etc', 'courses.json')));
+const VISIT = read(path.join(V2, 'visit.html'));
 
 /* ---------- helpers ---------- */
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const unesc = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;|’/g, '’').replace(/&nbsp;/g, ' ');
-function between(str, start, end, from = 0) {
-  const a = str.indexOf(start, from);
-  if (a < 0) throw new Error('template marker not found: ' + start);
+const abs = (s) => s.replace(/(^|[\s"',(])assets\//g, '$1/lp/assets/v2/');
+function cut(str, start, end, { include = true } = {}) {
+  const a = str.indexOf(start);
+  if (a < 0) throw new Error('visit.html marker not found: ' + start);
   const b = str.indexOf(end, a + start.length);
-  if (b < 0) throw new Error('template marker not found: ' + end);
-  return { a, b: b + end.length, text: str.slice(a, b + end.length) };
+  if (b < 0) throw new Error('visit.html marker not found: ' + end);
+  return include ? str.slice(a, b + end.length) : str.slice(a, b);
 }
-function replaceOnce(str, find, repl) {
-  const i = str.indexOf(find);
-  if (i < 0) throw new Error('template text not found: ' + find.slice(0, 80));
-  return str.slice(0, i) + repl + str.slice(i + find.length);
-}
-/* Template uses relative "assets/..." paths; pages live in /lp/<slug>/ so make them root-absolute. */
-const absAssets = (s) => s.replace(/(["(,]\s*)assets\//g, '$1/lp/assets/');
-const minifyCss = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};,])\s*/g, '$1').replace(/;}/g, '}');
+const section = (cls) => cut(VISIT, `<section class="${cls}"`, '</section>');
+const hash = (s) => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
+const ICON = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 
-/* ---------- shared pieces cut from the template ---------- */
-const STYLE = minifyCss(absAssets(between(TPL, '<style>', '</style>').text.slice(7, -8)));
-const NAV = absAssets(between(TPL, '<!-- Global nav -->', '</nav>').text);
-const STATBAND = between(TPL, '<!-- Key numbers -->', '</section>').text;
-const FOOTER = absAssets(between(TPL, '<footer class="footer">', '</footer>').text);
-const TPL_FAQS = [...between(TPL, '<div class="faq">', '\n    </div>').text.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)]
-  .map((m) => ({ q: unesc(m[1].trim()), a: unesc(m[2].trim()) }));
+/* ---------- shared assets: CSS bundle + cache-busting versions ---------- */
+const CSS = read(path.join(V2, 'visit-style.css')) + '\n' + read(path.join(V2, 'lp-additions.css'));
+fs.writeFileSync(path.join(ROOT, 'assets', 'v2', 'css', 'style.css'), CSS);
+const CSS_V = hash(CSS);
+const THEME_V = hash(read(path.join(ROOT, 'assets', 'v2', 'js', 'enquiry-theme.js')));
 
-/* Extra CSS for LP-only parts (OTP form, widget slot). Kept tiny and inlined. */
-const LP_CSS = minifyCss(`
-.hidden{display:none!important}
-.form-card .err{display:block}
-.phone-row{display:flex;gap:8px}
-.phone-row input{flex:1;min-width:0}
-.verify-btn{flex-shrink:0;height:46px;padding:0 16px;border:0;border-radius:var(--r);background:var(--indigo);color:#fff;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.verify-btn:disabled{opacity:.5;cursor:not-allowed}
-.verify-btn.bg-green-600{background:#2e7d32;opacity:1}
-#phone.border-green-500{border-color:#2e7d32;background:#eef7ee}
-.npf-slot{position:relative;min-height:var(--npf-h,590px)}
-.npf-slot:empty::before{content:"Loading application form…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;background:var(--bg);border-radius:var(--r)}
-@media (min-width:768px){.pf-row.pf-row-nodept{grid-template-columns:1fr auto}}
-`);
-/* The OTP modal / toasts in otp-handler.js & form.js are built with Tailwind class names.
-   Instead of loading all of tailwind.css (49 KB, render-blocking) we define just those classes. */
-const OTP_CSS = minifyCss(`
-.fixed{position:fixed}.inset-0{inset:0}.flex{display:flex}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:8px}.top-4{top:16px}.right-4{right:16px}.z-\\[10000\\]{z-index:10000}
-.bg-white{background:#fff}.bg-red-500{background:#d32f2f}.bg-green-500{background:#2e7d32}.bg-blue-50{background:var(--lav-1)}.text-white{color:#fff}.text-gray-400{color:#9ca3af}.text-gray-600{color:#4b5563}.text-gray-800{color:#1f2937}.text-blue-600{color:var(--indigo)}.text-blue-800{color:var(--navy)}.text-red-500{color:var(--error)}
-.rounded{border-radius:6px}.rounded-lg{border-radius:var(--r)}.shadow-lg,.shadow-2xl{box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.p-3{padding:12px}.p-6{padding:24px}.px-6{padding-left:24px;padding-right:24px}.py-3{padding-top:12px;padding-bottom:12px}.mx-4{margin-left:16px;margin-right:16px}.mb-2{margin-bottom:8px}.mb-4{margin-bottom:16px}.mb-6{margin-bottom:24px}.mt-2{margin-top:8px}.mt-4{margin-top:16px}.space-y-3>*+*{margin-top:12px}
-.max-w-md{max-width:28rem}.w-full{width:100%}.w-3{width:12px}.h-3{height:12px}.w-5{width:20px}.h-5{height:20px}.w-6{width:24px}.h-6{height:24px}.w-12{width:44px}.h-12{height:48px}.inline-block{display:inline-block}
-.text-xs{font-size:12px;line-height:16px}.text-sm{font-size:14px;line-height:20px}.text-xl{font-size:20px;line-height:28px}.text-2xl{font-size:24px}.text-center{text-align:center}.font-semibold{font-weight:600}.font-bold{font-weight:700}
-.border-2{border:2px solid #d1d5db}.opacity-25{opacity:.25}.opacity-75{opacity:.75}
-.animate-spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-#otpModal button{background:none;border:0;cursor:pointer;color:inherit}
-#otpModal h3{color:var(--navy)}
-#otpModal #verifyOtpBtn{background:var(--indigo);color:#fff;border-radius:var(--r);padding:12px;font-weight:600}
-#otpModal #verifyOtpBtn:hover{background:var(--yellow);color:#000}
-#otpModal #verifyOtpBtn:disabled{opacity:.5}
-#otpModal #resendOtpBtn{color:var(--indigo);font-weight:600}#otpModal #resendOtpBtn:disabled{color:#9ca3af}
-.otp-digit:focus{outline:none;border-color:var(--indigo)}
-`);
+/* ---------- pieces cut from the visit page ---------- */
+const SPRITE = (() => { const i = VISIT.indexOf('<a class="skip"'); const a = VISIT.indexOf('<svg width="0"'); return VISIT.slice(a, VISIT.lastIndexOf('</svg>', i) + 6); })();
+const HERO_PRELOADS = abs([...VISIT.matchAll(/<link rel="preload" as="image"[^>]*>/g)].map((m) => m[0]).join('\n  '));
+const HERO_MEDIA = abs(cut(VISIT, '<picture class="hero__media">', '</picture>'));
+const TAPES = abs(cut(VISIT, '<div class="tapes">', '\n  <!-- ', { include: false })).trimEnd();
+const ABOUT = abs(section('sec about'));
+const ACCR = abs(VISIT.match(/<ul class="accr"[\s\S]*?<\/ul>/)[0]);
+const WHY = abs(section('sec why'));
+const ALL_PROGRAMMES = abs(VISIT.slice(VISIT.indexOf('<div class="xp">'), VISIT.indexOf('\n', VISIT.indexOf('<div class="xp">'))));
+const ARCHES = abs(VISIT.match(/<ul class="arches"[\s\S]*?<\/ul>/)[0]);
+const RECRUIT = abs(cut(VISIT, '<div class="recruit">', '\n    <div class="wrap stories">', { include: false })).trimEnd();
+const RAIL_ITEMS = [...VISIT.match(/<ul class="rail"[\s\S]*?<\/ul>/)[0].matchAll(/<li class="story">[\s\S]*?<\/li>/g)].map((m) => abs(m[0]));
+const CAMPUS = abs(section('sec campus'));
+const ADMISSIONS = abs(section('sec adm'));
+const COMMON_FAQS = [...section('sec faq').matchAll(/<summary>([\s\S]*?)<span class="qa__i"[\s\S]*?<\/summary>\s*<p>([\s\S]*?)<\/p>/g)]
+  .map((m) => ({ q: m[1].trim(), aHtml: m[2].trim() }));
+const FOOTER = abs(cut(VISIT, '<footer class="ftr">', '</footer>')).replace(/href="#about"/g, 'href="#overview"').replace('>About<', '>Overview<');
 
-/* Third-party tags (GTM, gtag, Meta Pixel, NoPaperForms tracker) are parked as inert
-   <script type="text/lazyjs"> and started on the visitor's first interaction (or 7s after load).
-   This keeps ~400 KB of third-party JS out of the critical path, which is what PageSpeed scores. */
+/* ---------- tracking (GTM, gtag, Meta Pixel, NPF tracker) ---------- */
+/* On landing pages the tags start on first interaction (or 7 s after load) to keep them out of
+   the critical path; on thank-you pages they load normally so conversions always fire. */
 const LAZY_LOADER = `<script>(function(){var d=0;function r(){if(d)return;d=1;Array.prototype.forEach.call(document.querySelectorAll('script[type="text/lazyjs"]'),function(o){var s=document.createElement('script');if(o.getAttribute('data-src')){s.src=o.getAttribute('data-src');s.async=true}else{s.text=o.text}o.parentNode.replaceChild(s,o)})}['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(function(e){addEventListener(e,r,{once:true,passive:true})});addEventListener('load',function(){setTimeout(r,7000)})})();</script>`;
-
 function trackingTags(track, lazy) {
-  if (!track || !track.scripts.length) return '';
-  const type = lazy ? ' type="text/lazyjs"' : '';
+  if (!track || !track.scripts || !track.scripts.length) return '';
   return track.scripts.map((s) => s.src
     ? (lazy ? `<script type="text/lazyjs" data-src="${esc(s.src)}"></script>` : `<script async src="${esc(s.src)}"></script>`)
-    : `<script${type}>\n${s.code}\n</script>`).join('\n') + (lazy ? '\n' + LAZY_LOADER : '');
+    : `<script${lazy ? ' type="text/lazyjs"' : ''}>\n${s.code}\n</script>`).join('\n') + (lazy ? '\n' + LAZY_LOADER : '');
 }
 
-/* ---------- forms ---------- */
-const FORM_HEAD = `<h2>Apply for Admission ’27</h2>
-        <p class="sub">Secure your future. A counselor will call you back.</p>`;
+/* ---------- page data ---------- */
+const LEVEL_GROUP = (lv) => (lv === 'UG' ? 'ug' : lv === 'PG' ? 'pg' : 'dip');
+const LEVEL_ORDER = { ug: 0, pg: 1, dip: 2 };
+const TECH = ['cse', 'ece', 'ee', 'me', 'civil', 'aerospace', 'biotech', 'engineering', 'computer-application'];
+const INTL = ['international', 'nepal', 'admissions2026'];
 
-function npfForm(f) {
-  return `<div class="form-card" id="apply">
-        ${FORM_HEAD}
-        <div class="npf_wgts npf-slot" data-height="${esc(f.height)}" data-w="${esc(f.key)}" style="--npf-h:${esc(f.height)}"></div>
-      </div>`;
+function pageData(p) {
+  const c = CONTENT[p.slug] || {};
+  const courses = (p.depts || []).length
+    ? COURSES.filter((x) => p.depts.includes(x.department))
+      .map((x, i) => ({ ...x, i }))
+      .sort((a, b) => LEVEL_ORDER[LEVEL_GROUP(a.level)] - LEVEL_ORDER[LEVEL_GROUP(b.level)] || a.i - b.i)
+    : [];
+  const name = c.name !== undefined ? c.name : p.label;
+  // the flagship programme (title equal to the page label, e.g. "MBA") leads the list
+  const lead = courses.findIndex((x) => x.title === p.label);
+  if (lead > 0) courses.unshift(courses.splice(lead, 1)[0]);
+  return { p, c, name, courses, slug: p.slug };
 }
 
-function otpForm(f) {
-  const field = (id, label, input, err) => `<div class="field">
-          <label for="${id}">${label}</label>
-          ${input}
-          <small class="err hidden" id="error-${id}">${err}</small>
+function durations(list) {
+  return [...new Set(list.map((x) => x.duration).filter(Boolean))];
+}
+
+/* ---------- header, nav ---------- */
+function header(d, prefix = '') {
+  const links = [['overview', 'Overview'], ['programmes', 'Programmes'], ['why', 'Why GEU'], ['placements', 'Placements'], ...(d.c.noCampus ? [] : [['campus', 'Campus']]), ['admissions', 'Admissions'], ['faq', 'FAQs']];
+  return `<header class="hdr" id="hdr">
+  <div class="hdr__bar">
+    <a class="hdr__logo" href="${prefix}#top" aria-label="Graphic Era (Deemed to be University), back to top">
+      <img src="/lp/assets/v2/brand/logo-dark.svg" width="160" height="49" alt="Graphic Era (Deemed to be University)">
+    </a>
+    <nav class="hdr__nav" aria-label="Primary">
+      ${links.slice(0, 6).map(([id, t]) => `<a href="${prefix}#${id}">${t}</a>`).join('')}
+    </nav>
+    <a class="btn btn--gold btn--sm hdr__cta" href="${prefix}#apply">Apply now${ICON('i-arrow')}</a>
+    <a class="hdr__menu" href="#menu" aria-label="Open menu">${ICON('i-menu')}</a>
+    <a class="hdr__menu hdr__x" href="#_" aria-label="Close menu">${ICON('i-close')}</a>
+  </div>
+  <div class="menu" id="menu">
+    <nav aria-label="Sections">
+      ${links.map(([id, t], i) => `<a href="${prefix}#${id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span>${t}</a>`).join('\n      ')}
+    </nav>
+    <a class="btn btn--gold" href="${prefix}#apply">Apply for ${SESSION}${ICON('i-arrow')}</a>
+  </div>
+  <a class="scrim" href="#_" tabindex="-1" aria-hidden="true"></a>
+</header>`;
+}
+
+/* ---------- hero + enquiry form ---------- */
+const DEFAULT_STATS = [['#48', 'NIRF 2025', 'University category'], ['A+', 'NAAC grade', 'Accredited in 2022'], ['₹61.99 L', 'Top package', 'B.Tech CSE · Batch 2025'], ['240+', 'Patents granted', 'Research &amp; innovation']];
+const DEFAULT_FACTS = ['NAAC A+', 'NIRF #48', '140+ programmes'];
+
+function slotHead(d) {
+  const facts = d.c.facts || DEFAULT_FACTS;
+  return `<div class="slot__head">
+          <span class="slot__badge">${esc(d.name ? `${d.name} · ${SESSION}` : `Admissions ${SESSION}`)}</span>
+          <p class="slot__title">Start your enquiry</p>
+          <p class="slot__sub">An admissions counsellor will call you back.</p>
+          <ul class="slot__facts">${facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
         </div>`;
+}
+
+function formEduleap(d) {
+  const f = d.p.form;
+  const attrs = Object.entries(f.attrs).map(([k, v]) => `\n             ${k}="${esc(v)}"`).join('');
+  const facts = (d.c.facts || DEFAULT_FACTS).join('|');
+  return `<!-- EduLeap CRM Lead Capture Widget: ${esc(f.attrs['data-widget-key'])} (themed by /lp/assets/v2/js/enquiry-theme.js) -->
+        <div data-eduleap-widget="true"${attrs}
+             data-geu-badge="${esc(`${d.name} · ${SESSION}`)}"
+             data-geu-facts="${esc(facts)}"
+             data-thankyou="/lp/${d.slug}/thankyou.html">
+        </div>`;
+}
+
+function formNpf(d) {
+  const f = d.p.form;
+  return `${slotHead(d)}
+        <div class="slot__body">
+          <div class="npf_wgts npf-slot" data-height="${esc(f.height)}" data-w="${esc(f.key)}" style="--npf-h:${esc(f.height)}"></div>
+        </div>`;
+}
+
+function formOtp(d) {
+  const f = d.p.form;
+  const field = (id, label, input, err) => `<div class="field">
+              <label for="${id}">${label}</label>
+              ${input}
+              <small class="err hidden" id="error-${id}">${err}</small>
+            </div>`;
   const deptCourse = f.dept
     ? `<div class="field" hidden>
-          <label for="department">Department</label>
-          <select id="department" name="department" required><option value="${esc(f.dept)}" selected>${esc(f.dept)}</option></select>
-          <small class="err hidden" id="error-department">Select a department.</small>
-        </div>
-        ${field('course', 'Course', '<select id="course" name="course" required disabled><option value="">Select course</option></select>', 'Select a course.')}`
+              <label for="department">Department</label>
+              <select id="department" name="department" required><option value="${esc(f.dept)}" selected>${esc(f.dept)}</option></select>
+              <small class="err hidden" id="error-department">Select a department.</small>
+            </div>
+            ${field('course', 'Course', '<select id="course" name="course" required disabled><option value="">Programme of interest *</option></select>', 'Select a course.')}`
     : `<div class="row2">
-          ${field('department', 'Department', '<select id="department" name="department" required><option value="">Select department</option></select>', 'Select a department.')}
-          ${field('course', 'Course', '<select id="course" name="course" required disabled><option value="">Select course</option></select>', 'Select a course.')}
+            ${field('department', 'Department', '<select id="department" name="department" required><option value="">Department *</option></select>', 'Select a department.')}
+            ${field('course', 'Course', '<select id="course" name="course" required disabled><option value="">Programme *</option></select>', 'Select a course.')}
+            </div>`;
+  return `${slotHead(d)}
+        <div class="slot__body">
+          <form class="lead" id="admissionForm" novalidate>
+            ${field('name', 'Full name', '<input id="name" name="name" type="text" autocomplete="name" placeholder="Full name *" required/>', 'Enter a valid name (min 3 letters, alphabets only).')}
+            ${field('email', 'Email address', '<input id="email" name="email" type="email" autocomplete="email" placeholder="Email address *" required/>', 'Enter a valid email.')}
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <div class="phone-row">
+                <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Mobile number *" required/>
+                <button type="button" id="verifyPhoneBtn" class="verify-btn" onclick="triggerOTPVerification()" disabled>Verify</button>
+              </div>
+              <small class="err hidden" id="error-phone">Enter a valid 10-digit phone number.</small>
+              <small id="phone-verified" style="display:none !important">Verified ✓</small>
+            </div>
+            <div class="row2">
+            ${field('state', 'State', '<select id="state" name="state" required><option value="">State *</option></select>', 'Select a state.')}
+            ${field('city', 'City', '<select id="city" name="city" required disabled><option value="">City *</option></select>', 'Select a city.')}
+            </div>
+            ${deptCourse}
+            <div class="field">
+              <label class="consent" for="consent">
+                <input id="consent" name="consent" type="checkbox" required/>
+                <span>I authorise Graphic Era to contact me by email, SMS, WhatsApp and call (overrides DND).</span>
+              </label>
+              <small class="err hidden" id="error-consent">You must agree before submitting.</small>
+            </div>
+            <button class="lead__submit" type="submit">Submit</button>
+          </form>
+          ${f.dept ? `<div id="courseFilterContainer" data-page-type="department" data-department="${esc(f.dept)}" hidden></div>` : ''}
         </div>`;
-  return `<div class="form-card" id="apply">
-      <form id="admissionForm" novalidate>
-        ${FORM_HEAD}
-        ${field('name', 'Full name', '<input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required/>', 'Enter a valid name (min 3 letters, alphabets only).')}
-        ${field('email', 'Email address', '<input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required/>', 'Enter a valid email.')}
-        <div class="field">
-          <label for="phone">Phone number</label>
-          <div class="phone-row">
-            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" required/>
-            <button type="button" id="verifyPhoneBtn" class="verify-btn bg-blue-600" onclick="triggerOTPVerification()" disabled>Verify</button>
-          </div>
-          <small class="err hidden" id="error-phone">Enter a valid 10-digit phone number.</small>
-          <small id="phone-verified" style="display:none !important">Verified ✓</small>
-        </div>
-        <div class="row2">
-          ${field('state', 'State', '<select id="state" name="state" required><option value="">Select state</option></select>', 'Select a state.')}
-          ${field('city', 'City', '<select id="city" name="city" required disabled><option value="">Select city</option></select>', 'Select a city.')}
-        </div>
-        ${deptCourse}
-        <div class="field">
-          <label class="consent" for="consent">
-            <input id="consent" name="consent" type="checkbox" required/>
-            <span>I authorize Graphic Era to contact me via Email, SMS, WhatsApp and Call (overrides DND).</span>
-          </label>
-          <small class="err hidden" id="error-consent">You must agree before submitting.</small>
-        </div>
-        <button class="btn btn-primary" type="submit">Submit application</button>
-      </form>
-      ${f.dept ? `<div id="courseFilterContainer" data-page-type="department" data-department="${esc(f.dept)}" hidden></div>` : ''}
-    </div>`;
 }
 
-function otpScripts(f) {
+function formScripts(d) {
+  const f = d.p.form;
+  if (!hasForm(d)) return '';
+  if (f.type === 'eduleap') {
+    return `<script src="/lp/assets/v2/js/enquiry-theme.js?v=${THEME_V}" defer></script>
+<script src="https://staff-crm.vsilabs.co/widget/v1/eduleap-widget.js" async defer></script>`;
+  }
+  if (f.type === 'npf') {
+    // NoPaperForms widget: started on first interaction (or 2.5 s after load) so it never blocks rendering
+    return `<script>(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://widgets.in4.nopaperforms.com/emwgts.js';document.body.appendChild(s)}['pointerdown','pointermove','touchstart','keydown','scroll','focusin'].forEach(function(e){addEventListener(e,l,{once:true,passive:true})});addEventListener('load',function(){setTimeout(l,2500)})})();</script>`;
+  }
   const deptInit = f.dept
     ? `\n<script>document.addEventListener('DOMContentLoaded',function(){var n=0;(function w(){if(typeof populateCourses==='function'&&typeof formState!=='undefined'&&formState.coursesData){populateCourses(${JSON.stringify(f.dept)})}else if(n++<100){setTimeout(w,100)}})()});</script>`
     : '';
   return ['utm-handler', 'api-handler', 'otp-handler', 'form'].map((n) => `<script defer src="/lp/assets/js/${n}.js"></script>`).join('\n') + deptInit;
 }
 
-/* ---------- page builders ---------- */
-function titleFor(p) {
-  return p.label ? `${p.label} Admissions Open ${YEAR} | Graphic Era (Deemed to be University)` : `Admissions Open ${YEAR} | Graphic Era (Deemed to be University)`;
-}
+/* Which lead forms are rendered. Pages whose form type is not listed get no form yet (the right side of
+   the hero stays empty) until their EduLeap widget code is added to pages.json as type "eduleap".
+   To bring back the old forms temporarily: add 'npf' and/or 'otp' here and rebuild. */
+const RENDER_FORMS = ['eduleap'];
+const hasForm = (d) => RENDER_FORMS.includes(d.p.form.type);
 
-function jsonLd(p, faqs) {
-  const url = `${SITE}/lp/${p.slug}/`;
-  return JSON.stringify([
-    {
-      '@context': 'https://schema.org', '@type': 'CollegeOrUniversity', name: 'Graphic Era (Deemed to be University)', url,
-      logo: `${SITE}/lp/assets/img/main/logo.svg`,
-      sameAs: ['https://www.facebook.com/GraphicEraDeemedUniversity', 'https://twitter.com/GraphicEraUni', 'https://www.linkedin.com/school/graphic-era-university/'],
-      address: { '@type': 'PostalAddress', streetAddress: '566/6 Bell Road, Clement Town', addressLocality: 'Dehradun', addressRegion: 'Uttarakhand', postalCode: '248002', addressCountry: 'IN' },
-      contactPoint: { '@type': 'ContactPoint', telephone: '+91-135-2642727', contactType: 'Admissions' }
-    },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
-  ]).replace(/</g, '\\u003c');
-}
+function hero(d) {
+  const c = d.c;
+  const stats = c.stats || DEFAULT_STATS;
+  const form = !hasForm(d) ? '' : d.p.form.type === 'eduleap' ? formEduleap(d) : d.p.form.type === 'otp' ? formOtp(d) : formNpf(d);
+  const slot = form
+    ? `<div class="hero__slot" id="apply" aria-label="${esc(d.name)} admissions enquiry form">
+        ${form}
+      </div>`
+    : `<div id="apply"><!-- enquiry form goes here once its widget code is provided --></div>`;
+  const pill = c.noCampus ? 'Graphic Era (Deemed to be University) · Online' : 'Graphic Era (Deemed to be University) · Dehradun';
+  return `<section class="hero" id="top" aria-labelledby="hero-title">
+    ${HERO_MEDIA}
+    <div class="hero__veil" aria-hidden="true"></div>
+    <svg class="topo hero__topo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#topo"/></svg>
+    <div class="hero__year" aria-hidden="true">27</div>
 
-function buildIndex(p) {
-  let h = TPL;
-  const title = titleFor(p);
-  const lead = p.label ? `${p.label} Admissions Open ${YEAR}` : `Admissions Open ${YEAR}`;
-  const desc = `${lead} at Graphic Era (Deemed to be University). Ranked 52 by NIRF 2025 with top placements and highest package ₹61.99 LPA at Atlassian. Explore our programs today.`;
-  const url = `${SITE}/lp/${p.slug}/`;
-  const faqs = TPL_FAQS.concat(p.faqs || []);
-  const isOtp = p.form.type === 'otp';
-
-  // <head>
-  h = h.replace(/\s*<!-- Lead API[^\n]*\n\s*<meta name="geu-api"[^>]*>/, '');
-  h = h.replace(/<meta name="description" content="[^"]*"\/>/, `<meta name="description" content="${esc(desc)}"/>`);
-  h = h.replace(/<meta property="og:title" content="[^"]*"\/>/, `<meta property="og:title" content="${esc(title)}"/>`);
-  h = h.replace(/<meta property="og:image" content="[^"]*"\/>/, `<meta property="og:image" content="${SITE}/lp/assets/img/main/bg-image-1280.webp"/>\n  <meta property="og:url" content="${url}"/>`);
-  h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n  <link rel="canonical" href="${url}"/>`);
-  h = replaceOnce(h, between(h, '<style>', '</style>').text, `<style>${STYLE}${LP_CSS}${isOtp ? OTP_CSS : ''}</style>`);
-  h = replaceOnce(h, between(h, '<script type="application/ld+json">', '</script>').text, `<script type="application/ld+json">${jsonLd(p, faqs)}</script>`);
-  const tags = trackingTags(p.track, true);
-  if (tags) h = replaceOnce(h, '</head>', `${tags}\n</head>`);
-
-  h = absAssets(h);
-
-  // noscript pixel right after <body>
-  if (p.track && p.track.noscript) h = replaceOnce(h, '<body>', `<body>\n${p.track.noscript}`);
-
-  // hero label
-  h = replaceOnce(h, '<p class="eyebrow accent">Admissions Open 2027</p>\n      <h1', `<p class="eyebrow accent">${esc(lead)}</p>\n      <h1`);
-
-  // lead form
-  const formStart = h.indexOf('    <!-- Admission form -->');
-  const formEnd = h.indexOf('  </div>\n  </div>\n    <div class="adm-bar">');
-  if (formStart < 0 || formEnd < 0) throw new Error('form markers not found');
-  h = h.slice(0, formStart) + `    <!-- Admission form -->\n    ${isOtp ? otpForm(p.form) : npfForm(p.form)}\n` + h.slice(formEnd);
-
-  // programs scoped to this page's departments
-  if (p.depts && p.depts.length) h = replaceOnce(h, '<section class="section" id="programs">', `<section class="section" id="programs" data-depts="${esc(p.depts.join('|'))}">`);
-
-  // department FAQs appended after the shared ones
-  if (p.faqs && p.faqs.length) {
-    const faqBlock = between(h, '<div class="faq">', '\n    </div>');
-    const extra = p.faqs.map((f) => `\n      <details>\n        <summary>${esc(f.q)}</summary>\n        <p>${esc(f.a)}</p>\n      </details>`).join('');
-    h = h.slice(0, faqBlock.b - '\n    </div>'.length) + extra + h.slice(faqBlock.b - '\n    </div>'.length);
-  }
-
-  // scripts
-  h = replaceOnce(h, '<script defer src="/lp/assets/js/main.js"></script>', `<script defer src="/lp/assets/js/lp-main.js"></script>${isOtp ? '\n' + otpScripts(p.form) : ''}`);
-  return h;
-}
-
-function buildThankyou(p) {
-  const title = `Thank You | ${titleFor(p)}`;
-  const nav = NAV.replace(/href="#([^"]+)"/g, 'href="./#$1"');
-  const footer = FOOTER;
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="robots" content="noindex, nofollow"/>
-  <meta name="theme-color" content="#14144b"/>
-  <title>${esc(title)}</title>
-  <link rel="icon" href="/lp/assets/img/main/favicon.svg" sizes="any" type="image/svg+xml"/>
-  <link rel="preload" href="/lp/assets/fonts/GraphicEraSansLight.woff2" as="font" type="font/woff2" crossorigin/>
-  <link rel="preload" href="/lp/assets/fonts/GraphicEraSansRegular.woff2" as="font" type="font/woff2" crossorigin/>
-  <style>${STYLE}
-.ty{position:relative;max-width:760px;margin:0 auto;text-align:center}
-.ty .tick{width:72px;height:72px;margin:0 auto var(--s-md);border-radius:50%;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center}
-.ty h1 strong{font-weight:700;color:var(--yellow)}
-.ty .lead{color:var(--lav-2);margin:var(--s-sm) auto 0;max-width:560px}
-.ty .btn-row{justify-content:center;margin-top:var(--s-lg)}
-.ty-steps{display:grid;gap:var(--s-sm);margin-top:var(--s-lg);text-align:left}
-.ty-steps li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--yellow);border-radius:var(--r);padding:var(--s-sm);color:var(--lav-2);font-size:15px;line-height:22px}
-.ty-steps strong{display:block;color:#fff;font-size:17px;margin-bottom:2px}
-@media (min-width:768px){.ty-steps{grid-template-columns:repeat(3,1fr)}}
-</style>
-${trackingTags(p.thankyou, false)}
-</head>
-<body>
-${p.thankyou && p.thankyou.noscript ? p.thankyou.noscript + '\n' : ''}${nav}
-
-<main id="top">
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-panel">
-      <span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span>
-      <div class="ty">
-        <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></div>
-        <p class="eyebrow accent">Application received</p>
-        <h1 class="display">Thank you, your <strong>enquiry</strong> is in.</h1>
-        <p class="lead">Our admissions team will contact you shortly to guide you through programs, scholarships and the next steps for Admissions ${YEAR}.</p>
-        <ul class="ty-steps">
-          <li><strong>1. Counselor call</strong>An admission counselor will call you on the number you shared.</li>
-          <li><strong>2. Choose your program</strong>Get help with eligibility, fees and scholarship options.</li>
-          <li><strong>3. Confirm your seat</strong>Complete your application and secure your place.</li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn-apply" href="tel:18008906027">Call Us: 1800 890 6027</a>
-          <a class="btn btn-secondary" href="mailto:admissions@geu.ac.in">Email Us</a>
-          <a class="link" href="https://geu.ac.in">Visit Website</a>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="pill"><span class="pill__dot" aria-hidden="true"></span>${pill}</p>
+        <h1 class="hero__title" id="hero-title">${c.h1 || `${esc(d.name)} Admissions<br><span class="hl">Open ${SESSION}</span>`}</h1>
+        <p class="hero__lede">${esc(c.lede || '')}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--gold btn--lg" href="#programmes">Explore programmes${ICON('i-down')}</a>
+          <a class="btn btn--glass btn--lg" href="#admissions">How to apply${ICON('i-arrow')}</a>
+        </div>
+        <div class="alt">
+          <div class="alt__ruler" aria-hidden="true"></div>
+          <ol class="alt__list" aria-label="Key facts">
+            ${stats.map((s, i) => `<li class="alt__mark" style="--i:${i}"><span class="alt__value">${s[0]}</span><span class="alt__label">${s[1]}</span><span class="alt__note">${s[2]}</span></li>`).join('\n            ')}
+          </ol>
         </div>
       </div>
+      ${slot}
     </div>
-  </div>
-</header>
+    <svg class="ridge ridge--hero" aria-hidden="true"><use href="#ridge"/></svg>
+  </section>`;
+}
 
-${STATBAND.replace('<section class="section surface">', '<section class="section surface" aria-label="Key numbers">')}
+/* ---------- 01 overview ---------- */
+function overview(d) {
+  const o = d.c.ovw;
+  if (!o) return ABOUT.replace('id="about"', 'id="overview"');
+  const levels = [...new Set(d.courses.map((x) => x.level))];
+  const durs = durations(d.courses);
+  const kf = o.kf || [[String(d.courses.length), 'Programmes'], [levels.join(' · ') || 'UG · PG', 'Levels'], [durs.length === 1 ? durs[0] : `${durs.length} durations`, 'Duration'], ['A+', 'NAAC grade']];
+  return `<section class="sec ovw" id="overview" aria-labelledby="ovw-title">
+    <div class="wrap ovw__grid">
+      <div class="ovw__side" data-reveal>
+        <p class="eyebrow">${esc(o.eyebrow)}</p>
+        <h2 class="h2" id="ovw-title">${o.h2}</h2>
+        <p class="lede">${esc(o.lede)}</p>
+        <ul class="kf" aria-label="Programme facts">${kf.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join('')}</ul>
+        ${o.careers ? `<div class="careers"><p>Career paths</p><ul>${o.careers.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
+      </div>
+      <ol class="gains" aria-label="Programme highlights">
+        ${o.gains.map(([t, x]) => `<li class="gain" data-reveal><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join('\n        ')}
+      </ol>
+    </div>
+    <div class="wrap">
+      ${ACCR}
+    </div>
+  </section>`;
+}
+
+/* ---------- 02 programmes ---------- */
+const LABS = {
+  tech: [['/lp/assets/v2/img/academics/ai-high-performance-computing-lab-900.webp', 900, 900, 'Students in the AI and High Performance Computing lab', 'AI &amp; High Performance Computing lab'], ['/lp/assets/img/advanced-lab.webp', 800, 800, 'Open-plan advanced computing lab with Mac workstations', 'Advanced lab'], ['/lp/assets/img/main/life-facilities.webp', 447, 380, 'Student working in a computer lab', 'Computing lab']],
+  business: [['/lp/assets/img/top-placements.webp', 800, 533, 'Students in university blazers studying together on campus steps', 'Learn together'], ['/lp/assets/img/expert-teachers.webp', 497, 414, 'Faculty member guiding students through a planning exercise', 'Learn from experts'], ['/lp/assets/img/infrastructure.webp', 1000, 562, 'Aerial view of the Graphic Era campus in Dehradun', 'Campus, Dehradun']],
+  intl: [['/lp/assets/img/international-students.webp', 800, 800, 'International students on the campus lawn', 'International students'], ['/lp/assets/img/main/life-student-development.webp', 447, 380, 'Students walking and talking on campus', 'Campus life'], ['/lp/assets/img/infrastructure.webp', 1000, 562, 'Aerial view of the Graphic Era campus in Dehradun', 'Campus, Dehradun']]
+};
+function labs(d) {
+  const set = TECH.includes(d.slug) ? LABS.tech : INTL.includes(d.slug) ? LABS.intl : LABS.business;
+  return `<div class="labs" data-reveal>${set.map(([src, w, h, alt, cap], i) => `<figure class="lab lab--${i + 1}"><img src="${src}" sizes="(max-width: 860px) 80vw, 360px" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"><figcaption><span class="mono">0${i + 1}</span>${cap}</figcaption></figure>`).join('')}</div>`;
+}
+
+function initials(dept) {
+  const w = dept.split(/\s+/).filter((x) => !/^(&|and|of)$/i.test(x));
+  return (w.length === 1 ? w[0].slice(0, 2) : w.map((x) => x[0]).join('').slice(0, 3)).toUpperCase();
+}
+
+function programmeCards(list) {
+  return `<ul class="pcards">
+        ${list.map((x, i) => `<li><a class="pcard${i === 0 ? ' pcard--hi' : ''}" href="#apply"><span class="pcard__top"><span class="pcard__lv">${esc(x.level)}</span><span class="pcard__yr">${esc(x.duration || '')}</span></span><h3>${esc(x.title)}</h3>${x.description ? `<p>${esc(x.description)}</p>` : ''}<span class="pcard__go">Enquire now${ICON('i-arrow')}</span></a></li>`).join('\n        ')}
+      </ul>`;
+}
+
+function deptAccordions(list) {
+  const byDept = new Map();
+  list.forEach((x) => { if (!byDept.has(x.department)) byDept.set(x.department, []); byDept.get(x.department).push(x); });
+  return `<div class="depts">${[...byDept].map(([dept, xs]) => `<details class="dept"><summary><span class="dept__ico" aria-hidden="true">${esc(initials(dept))}</span><span class="dept__txt"><span class="dept__name">${esc(dept)}</span><span class="dept__meta">${xs.length} programme${xs.length > 1 ? 's' : ''} · ${esc(durations(xs).join(', '))}</span></span><span class="dept__chev" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><ul class="dept__list">${xs.map((x) => `<li><a href="#apply"><span class="c__t">${esc(x.title)}</span><span class="c__y">${esc(x.duration || '')}</span><svg class="c__go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`).join('')}</ul></details>`).join('')}</div>`;
+}
+
+function programmes(d) {
+  const n = d.courses.length;
+  const multi = (d.p.depts || []).length > 1;
+  let list;
+  if (!n) list = ALL_PROGRAMMES;
+  else if (!multi) list = programmeCards(d.courses);
+  else {
+    const groups = ['ug', 'pg', 'dip'].filter((g) => d.courses.some((x) => LEVEL_GROUP(x.level) === g));
+    const label = { ug: ['Undergraduate', 'UG'], pg: ['Postgraduate', 'PG'], dip: ['Diploma & more', 'Diploma+'] };
+    const tabs = groups.length > 1
+      ? `<div class="xp__top"><div class="xp__levels" role="radiogroup" aria-label="Programme level">${groups.map((g, i) => `<input class="xp__radio" type="radio" name="xp-level" id="lv-${g}"${i === 0 ? ' checked' : ''}><label class="xp__lv" for="lv-${g}"><span class="xp__lvl">${label[g][0]}</span><span class="xp__lvs">${label[g][1]}</span><b>${d.courses.filter((x) => LEVEL_GROUP(x.level) === g).length}</b></label>`).join('')}</div><p class="xp__hint">Open a department to see its programmes.</p></div>`
+      : '';
+    list = `<div class="xp">${tabs}${groups.map((g) => `<div class="xp__panel ${groups.length > 1 ? `xp__panel--${g}` : 'xp__panel--all'}" role="region" aria-label="${label[g][0]} programmes">${deptAccordions(d.courses.filter((x) => LEVEL_GROUP(x.level) === g))}</div>`).join('')}</div>`;
+  }
+  const h2 = d.c.progH2 || (n
+    ? `<span class="count">${n}</span> programme${n > 1 ? 's' : ''}${multi ? ` across ${d.p.depts.length} departments` : ''}. <span class="mark mark--blue">Find yours.</span>`
+    : `<span class="count">140+</span> programmes across 21 departments. <span class="mark mark--blue">Find yours.</span>`);
+  return `<section class="sec acad" id="programmes" aria-labelledby="acad-title">
+    <div class="wrap">
+      <div class="acad__head">
+        <div data-reveal>
+          <p class="eyebrow">Programmes</p>
+          <h2 class="h2" id="acad-title">${h2}</h2>
+          <p class="lede">Pick a programme and send an enquiry. A counsellor will help with eligibility, fees and scholarships.</p>
+        </div>
+        ${labs(d)}
+      </div>
+      ${list}
+    </div>
+  </section>`;
+}
+
+/* ---------- 04 placements ---------- */
+const MBA_ACHIEVERS = [
+  ['dikshant-sharma', 'Dikshant Sharma', 'GMR', 'gmr', '₹15.40 L'],
+  ['diksha-sobti', 'Diksha Sobti', 'Dhanguard', 'dhanguard', '₹10.89 L'],
+  ['vanshika-kakkar', 'Vanshika Kakkar', 'BNY Mellon', 'bny-mellon', '₹10.20 L'],
+  ['vaibhav-negi', 'Vaibhav Negi', 'Jio BP', 'jio-bp', '₹9.00 L']
+];
+function storyCard([file, name, course, company, pkg]) {
+  const s = file.toLowerCase().replace(/\./g, '');
+  return `<li class="story"><img src="/lp/assets/v2/img/stories/${s}-720.webp" srcset="/lp/assets/v2/img/stories/${s}-400.webp 400w, /lp/assets/v2/img/stories/${s}-720.webp 720w" sizes="(max-width: 560px) 78vw, (max-width: 860px) 44vw, 300px" width="720" height="720" alt="Placement story: ${esc(name)}, ${esc(course)}, ${esc(company)}, ${esc(pkg)}" loading="lazy" decoding="async"></li>`;
+}
+
+function placements(d) {
+  const s = d.slug;
+  const group = ['mba', 'bba'].includes(s) ? 'mba' : s === 'computer-application' ? 'mca' : TECH.includes(s) ? 'btech' : null;
+  const cards = group ? STORIES[group] : [];
+  const names = cards.map((x) => x[1].toLowerCase());
+  const uni = RAIL_ITEMS.filter((li) => !names.some((n) => li.toLowerCase().includes(n)));
+  const rail = cards.map(storyCard).join('') + uni.join('');
+
+  let title = 'Placements at <span class="hl">Graphic Era.</span>';
+  let fig = ['₹61.99 L', 'Highest package, Batch 2025', 'Priyanshi Bhandoria · B.Tech CSE · Atlassian'];
+  let arches = ARCHES;
+  let storiesTitle = 'Placement stories';
+  if (group === 'mba') {
+    title = `${s === 'mba' ? 'MBA' : 'Management'} placements at <span class="hl">Graphic Era.</span>`;
+    fig = ['₹15.40 L', 'MBA offer, 2023–25 batch', 'Dikshant Sharma · MBA AI &amp; DS · GMR'];
+    arches = `<ul class="arches arches--4" data-reveal aria-label="MBA achievers">${MBA_ACHIEVERS.map(([img, name, co, logo, pkg]) => `<li class="arch"><div class="arch__frame arch__frame--cut"><img src="/lp/assets/v2/img/mba/${img}-480.webp" srcset="/lp/assets/v2/img/mba/${img}-320.webp 320w, /lp/assets/v2/img/mba/${img}-480.webp 480w" sizes="(max-width: 860px) 46vw, 260px" width="480" height="480" alt="${esc(name)}, MBA, Batch 2025, ${esc(co)}, ${esc(pkg)}" loading="lazy" decoding="async"></div><p class="arch__name">${esc(name)}</p><p class="arch__meta">${esc(co)} · <span class="nw">${esc(pkg)}</span></p></li>`).join('')}</ul>`;
+    storiesTitle = 'MBA placement stories';
+  } else if (group === 'mca') {
+    fig = ['₹12.00 L', 'MCA offer, 2023–25 batch', 'Aviral Chauhan · MCA · Josh Technology Group'];
+    arches = ''; // the university achievers are B.Tech CSE; MCA cards lead the stories rail instead
+    storiesTitle = 'MCA &amp; university placement stories';
+  } else if (group === 'btech') {
+    storiesTitle = 'B.Tech placement stories';
+  }
+
+  return `<section class="sec place" id="placements" aria-labelledby="place-title">
+    <svg class="topo place__topo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#topo"/></svg>
+    <div class="wrap">
+      <div class="place__head">
+        <div data-reveal>
+          <p class="eyebrow eyebrow--light">Career outcomes</p>
+          <h2 class="h2" id="place-title">${title}</h2>
+        </div>
+        <div class="bigfig" data-reveal>
+          <span class="bigfig__value">${fig[0]}</span>
+          <span class="bigfig__label">${fig[1]}</span>
+          <span class="bigfig__note mono">${fig[2]}</span>
+        </div>
+      </div>
+      ${arches}
+    </div>
+
+    ${RECRUIT}
+
+    <div class="wrap stories">
+      <div class="stories__head">
+        <h3 class="h3">${storiesTitle}</h3>
+        <p class="stories__hint mono" aria-hidden="true">Swipe<svg><use href="#i-swipe"/></svg></p>
+      </div>
+      <ul class="rail" tabindex="0" aria-label="Placement stories, scroll horizontally">${rail}</ul>
+      <p class="place__note">Packages as published by Graphic Era on student placement cards and on geu.ac.in/placements. University-wide figures cover all programmes.</p>
+    </div>
+  </section>`;
+}
+
+/* ---------- 07 FAQ ---------- */
+function faqList(d) {
+  const own = (FAQS[d.slug] || []).map((f) => ({ q: esc(f.q), aHtml: esc(f.a), plain: f.q + ' ' + f.a }));
+  const ownText = own.map((f) => f.plain).join(' ').toLowerCase();
+  const skip = (q) => (/application fee/i.test(q) && /application fee|₹1,500/.test(ownText))
+    || (/GECET/.test(q) && /gecet/.test(ownText))
+    || (/hostel/i.test(q) && (/hostel/.test(ownText) || d.c.noCampus))
+    || (/Where is the campus/i.test(q) && d.c.noCampus)
+    || (/recognised/i.test(q) && /recognis|ugc approved/.test(ownText))
+    || /Which programmes can I apply for|How do I apply for 2027/.test(q);
+  const common = COMMON_FAQS.filter((f) => !skip(f.q)).map((f) => ({ q: f.q, aHtml: abs(f.aHtml) }));
+  return own.concat(common).slice(0, 12);
+}
+
+function faq(d, list) {
+  return `<section class="sec faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div class="faq__side" data-reveal>
+        <p class="eyebrow">FAQs</p>
+        <h2 class="h2" id="faq-title">${d.name ? `${esc(d.name)} admissions: your questions` : 'Frequently Asked Questions'}</h2>
+        <div class="help">
+          <p class="help__t">Still have a question?</p>
+          <p>Send an enquiry and an admission counsellor will get in touch with you.</p>
+          <a class="btn btn--gold" href="#apply">Ask a counsellor${ICON('i-arrow')}</a>
+        </div>
+      </div>
+      <div class="qas" data-reveal>
+        ${list.map((f, i) => `<details class="qa" name="faq"${i === 0 ? ' open' : ''}>
+          <summary>${f.q}<span class="qa__i" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+          <p>${f.aHtml}</p>
+        </details>`).join('\n        ')}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------- CTA, dock ---------- */
+function cta(d) {
+  return `<section class="cta" aria-labelledby="cta-title">
+    <svg class="ridge ridge--cta" aria-hidden="true"><use href="#ridge"/></svg>
+    <div class="wrap cta__inner" data-reveal>
+      <p class="mono cta__kicker">${esc(d.name ? `${d.name} · Session ${SESSION}` : `Session ${SESSION}`)}</p>
+      <h2 class="cta__title" id="cta-title">Your pass to <span class="nw">${SESSION}</span> is <span class="hl">one form away.</span></h2>
+      <a class="btn btn--gold btn--lg" href="#apply">Apply now${ICON('i-arrow')}</a>
+    </div>
+  </section>`;
+}
+const DOCK = `<nav class="dock" aria-label="Quick actions">
+  <a class="dock__btn" href="#programmes">${ICON('i-cap')}Programmes</a>
+  <a class="dock__btn dock__btn--gold" href="#apply">Apply now${ICON('i-arrow')}</a>
+</nav>
+<a class="tab-apply" href="#apply" aria-label="Apply now for ${SESSION}"><span>Apply ${SESSION}</span></a>`;
+
+/* ---------- head ---------- */
+function titleFor(d) {
+  return d.name ? `${d.name} Admissions ${SESSION} | Graphic Era (Deemed to be University), Dehradun` : `Admissions ${SESSION} | Graphic Era (Deemed to be University), Dehradun`;
+}
+function jsonLd(d, faqs) {
+  const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  return JSON.stringify([
+    { '@context': 'https://schema.org', '@type': 'CollegeOrUniversity', name: 'Graphic Era (Deemed to be University)', url: 'https://geu.ac.in',
+      address: { '@type': 'PostalAddress', streetAddress: '566/6, Bell Road, Society Area, Clement Town', addressLocality: 'Dehradun', addressRegion: 'Uttarakhand', postalCode: '248002', addressCountry: 'IN' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: strip(f.q), acceptedAnswer: { '@type': 'Answer', text: strip(f.aHtml) } })) }
+  ]).replace(/</g, '\\u003c');
+}
+function head(d, { title, desc, url, extra = '', noindex = false }) {
+  return `<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}">
+  ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${url}">`}
+  <meta name="theme-color" content="#0A1B3F">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${SITE}/lp/assets/v2/img/hero/campus-aerial-dehradun-1024.webp">
+  <link rel="icon" href="/lp/assets/v2/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/lp/assets/v2/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/lp/assets/v2/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  ${HERO_PRELOADS}
+  <link rel="stylesheet" href="/lp/assets/v2/css/style.css?v=${CSS_V}">
+${extra}
+</head>`;
+}
+
+/* ---------- pages ---------- */
+function buildIndex(d) {
+  const url = `${SITE}/lp/${d.slug}/`;
+  const faqs = faqList(d);
+  const desc = `${d.name ? `${d.name} admissions` : 'Admissions'} ${SESSION} at Graphic Era (Deemed to be University), Dehradun. ${d.c.lede || ''}`.slice(0, 300);
+  return `<!doctype html>
+<html lang="en">
+${head(d, { title: titleFor(d), desc, url, extra: `  <script type="application/ld+json">${jsonLd(d, faqs)}</script>\n${trackingTags(d.p.track, true)}` })}
+<body>
+${(d.p.track && d.p.track.noscript) || ''}
+${SPRITE}
+
+<a class="skip" href="#main">Skip to content</a>
+
+${header(d)}
+
+<main id="main">
+  ${hero(d)}
+
+  <!-- tapes -->
+  ${TAPES}
+
+  ${overview(d)}
+
+  ${programmes(d)}
+
+  ${WHY}
+
+  ${placements(d)}
+
+  ${d.c.noCampus ? '' : CAMPUS}
+
+  ${ADMISSIONS}
+
+  ${faq(d, faqs)}
+
+  ${cta(d)}
 </main>
 
-${footer}
+${FOOTER}
+
+${DOCK}
+${formScripts(d)}
+</body>
+</html>
+`;
+}
+
+function buildThankyou(d) {
+  const title = `Thank you | ${titleFor(d)}`;
+  return `<!doctype html>
+<html lang="en">
+${head(d, { title, desc: 'Your enquiry has been received.', url: `${SITE}/lp/${d.slug}/thankyou.html`, noindex: true, extra: trackingTags(d.p.thankyou, false) })}
+<body>
+${(d.p.thankyou && d.p.thankyou.noscript) || ''}
+${SPRITE}
+${header(d, './')}
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="ty-title">
+    ${HERO_MEDIA}
+    <div class="hero__veil" aria-hidden="true" style="background:linear-gradient(180deg,rgba(10,27,63,.82),rgba(10,27,63,.96))"></div>
+    <svg class="topo hero__topo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#topo"/></svg>
+    <div class="wrap ty">
+      <div class="ty__tick" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
+      <p class="pill"><span class="pill__dot" aria-hidden="true"></span>${esc(d.name ? `${d.name} · ` : '')}Enquiry received</p>
+      <h1 class="hero__title" id="ty-title">Thank you. <span class="hl">We'll call you soon.</span></h1>
+      <p class="hero__lede">An admissions counsellor will contact you about programmes, fees, scholarships and the next steps for ${SESSION}.</p>
+      <ol class="ty__steps">
+        <li><b>1. Counsellor call</b>We'll call you on the mobile number you shared.</li>
+        <li><b>2. Choose your programme</b>Get help with eligibility, fees and scholarship options.</li>
+        <li><b>3. Confirm your seat</b>Complete your application and secure your place.</li>
+      </ol>
+      <div class="hero__ctas" style="margin-top:32px">
+        <a class="btn btn--gold btn--lg" href="tel:18008906027">${ICON('i-phone')}Call 1800 890 6027</a>
+        <a class="btn btn--glass btn--lg" href="mailto:admissions@geu.ac.in">${ICON('i-mail')}admissions@geu.ac.in</a>
+        <a class="btn btn--glass btn--lg" href="./">Back to ${esc(d.name || 'the page')}${ICON('i-arrow')}</a>
+      </div>
+    </div>
+    <svg class="ridge ridge--hero" aria-hidden="true"><use href="#ridge"/></svg>
+  </section>
+</main>
+
+${FOOTER.replace(/href="#/g, 'href="./#')}
 </body>
 </html>
 `;
 }
 
 /* ---------- run ---------- */
-const only = process.argv.slice(2);
+const args = process.argv.slice(2);
+const all = args.includes('--all');
+const only = args.filter((a) => !a.startsWith('--'));
+if (!all && !only.length) {
+  console.log('Usage: node _build/build.js <slug> [slug...]   |   node _build/build.js --all');
+  process.exit(1);
+}
 let n = 0;
 for (const p of Object.values(PAGES)) {
-  if (only.length && !only.includes(p.slug)) continue;
+  if (SKIP.includes(p.slug) && !only.includes(p.slug)) continue;
+  if (!all && !only.includes(p.slug)) continue;
+  if (SKIP.includes(p.slug)) { console.log(`skipped ${p.slug} (use: node _build/build-reg2.js ${p.slug})`); continue; }
+  const d = pageData(p);
   const dir = path.join(ROOT, p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), buildIndex(p));
+  fs.writeFileSync(path.join(dir, 'index.html'), buildIndex(d));
   n++;
-  if (p.thankyou !== undefined) {
-    fs.writeFileSync(path.join(dir, 'thankyou.html'), buildThankyou(p));
-    n++;
-  }
-  console.log('built', p.slug);
+  if (p.thankyou !== undefined) { fs.writeFileSync(path.join(dir, 'thankyou.html'), buildThankyou(d)); n++; }
+  console.log('built', p.slug, `(${d.courses.length} programmes, form: ${p.form.type}, faqs: ${faqList(d).length})`);
 }
-console.log(`${n} files written`);
+console.log(`${n} files written · css v=${CSS_V}`);

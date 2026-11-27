@@ -1,0 +1,387 @@
+{
+  "_readme": "Per-page copy for the visit-page design. Keys match pages.json. h1 may use <br> and <span class=\"hl\">; h2 may use <span class=\"mark\">. Figures must come from geu.ac.in / courses.json (see _build/v2/README.md). Fields left out fall back to defaults in build.js.",
+
+  "mba": {
+    "name": "MBA",
+    "h1": "MBA Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "A two-year, four-semester MBA with 15 programme tracks, from Finance, Marketing and HR to Business Analytics, AI & Data Science and Sports Management. Ranked #52 for Management in NIRF 2025.",
+    "stats": [["#52", "NIRF 2025", "Management category"], ["A+", "NAAC grade", "Accredited in 2022"], ["15", "MBA tracks", "Specialisations to choose from"], ["₹15.40 L", "MBA offer", "GMR · MBA AI & DS 2023–25"]],
+    "facts": ["NIRF #52 Management", "NAAC A+", "15 MBA tracks"],
+    "ovw": {
+      "eyebrow": "The MBA programme",
+      "h2": "Build a management career around a <span class=\"mark\">specialisation</span> you choose.",
+      "lede": "The MBA at Graphic Era (Deemed to be University) runs for two years across four semesters. Alongside core management subjects, you pick a specialisation and learn through industry exposure, internships and practical modules.",
+      "kf": [["2 Years", "Duration"], ["4", "Semesters"], ["15", "MBA tracks"], ["Any stream", "Bachelor's degree"]],
+      "gains": [
+        ["Pick from 15 tracks", "Marketing, Finance, Human Resource, Business Analytics, Banking & Finance, Digital Marketing, International Business, Logistics & Supply Chain, Retail, Branding & Advertising, Entrepreneurship, Sports Management, MBA AI & DS and MBA IMPACT."],
+        ["Industry exposure built in", "Internships and practical learning modules run through the programme, so you graduate with work experience, not just a degree."],
+        ["Open to fresh graduates", "Work experience is not required. Final-year undergraduates can apply too."],
+        ["Placement cell support", "Dedicated placement support for roles in marketing, finance, HR, analytics, consulting and general management."]
+      ],
+      "careers": ["Marketing manager", "Financial analyst", "HR business partner", "Business analyst", "Management consultant", "Digital marketing lead", "Supply chain manager", "Banking & financial services", "Brand manager", "Entrepreneur"]
+    },
+    "progH2": "15 MBA programmes. <span class=\"mark mark--blue\">Choose your track.</span>",
+    "placements": "mba"
+  },
+
+  "bba": {
+    "name": "BBA",
+    "h1": "BBA Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "17 three-year BBA and BBA (Hons.) programmes, including Business Analytics with Grant Thornton, FinTech with EY India and ACCA-integrated finance. Ranked #52 for Management in NIRF 2025.",
+    "facts": ["NIRF #52 Management", "NAAC A+", "17 BBA programmes"],
+    "ovw": {
+      "eyebrow": "Business administration",
+      "h2": "Start your business career with a <span class=\"mark\">focused BBA.</span>",
+      "lede": "Choose a general BBA, an Honours degree, or a specialised track in Finance, Marketing, HR, AI & Data Science, E-Commerce & Digital Marketing, Aviation, Hospital Administration or Entrepreneurship.",
+      "gains": [
+        ["Industry partners", "Business Analytics with industry partner Grant Thornton and Financial Technology with knowledge partner EY India."],
+        ["Global finance pathway", "BBA International Finance and Accounting with ACCA builds towards a global accounting qualification."],
+        ["Honours option", "BBA (Hons.) tracks add depth and a stronger research component for postgraduate study."],
+        ["A path to the MBA", "Graduate into Graphic Era's MBA with 15 specialisation tracks."]
+      ],
+      "careers": ["Business analyst", "Marketing executive", "Financial analyst", "HR executive", "Digital marketer", "Operations executive", "Aviation management", "Entrepreneur"]
+    }
+  },
+
+  "commerce": {
+    "name": "Commerce",
+    "h1": "B.Com Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "Nine B.Com (Hons.) and B.Voc programmes, with integrated ACCA (UK), CMA (US) and US CPA pathways, at a NAAC A+ university ranked #48 in NIRF 2025.",
+    "facts": ["NAAC A+", "NIRF #48", "ACCA · CMA · CPA"],
+    "ovw": {
+      "eyebrow": "Commerce",
+      "h2": "Accounting, finance and analytics, with <span class=\"mark\">global certifications.</span>",
+      "lede": "Choose B.Com (Hons.) in Banking & Finance; Accounting, Auditing & Taxation; or Financial Analytics & Business Intelligence. Or take an integrated programme with ACCA, CMA or US CPA coursework built in.",
+      "gains": [
+        ["Professional certifications", "Integrated B.Com programmes with ACCA (UK), CMA (US) and US CPA pathways."],
+        ["Analytics-ready", "Financial analytics and business intelligence for data-driven finance roles."],
+        ["Research option", "B.Com (Hons.) with Research for students heading to postgraduate study."],
+        ["BFSI-focused B.Voc", "A vocational degree aligned to banking, financial services and insurance."]
+      ],
+      "careers": ["Chartered accountancy track", "Financial analyst", "Auditor", "Tax consultant", "Banking professional", "Investment analyst", "Business intelligence analyst"]
+    }
+  },
+
+  "computer-application": {
+    "name": "BCA / MCA",
+    "h1": "BCA & MCA Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "BCA, BCA (Hons.), AI & Data Science and Cyber Security tracks, plus MCA and MCA AI & DS, at a NAAC A+ university ranked #48 in NIRF 2025.",
+    "facts": ["NAAC A+", "NIRF #48", "BCA · MCA"],
+    "ovw": {
+      "eyebrow": "Computer applications",
+      "h2": "Code, data and security skills <span class=\"mark\">for the software industry.</span>",
+      "lede": "BCA programmes cover programming, databases, networking and emerging technologies. Specialise in AI & Data Science or Cyber Security, then go further with an MCA.",
+      "gains": [
+        ["Specialised tracks", "BCA (Hons.) AI & DS, BCA Cyber Security and BCA (Hons.) Cyber Security alongside the general BCA."],
+        ["Industry-integrated BCA", "A BCA option designed with industry involvement for job-ready skills."],
+        ["MCA progression", "Two-year MCA and MCA AI & DS for advanced software and data roles."],
+        ["Labs that match the job", "AI & High Performance Computing lab, computing centre and Mac studio on campus."]
+      ],
+      "careers": ["Software developer", "Web & app developer", "Data analyst", "Cyber security analyst", "Cloud support engineer", "IT consultant"]
+    }
+  },
+
+  "arts": {
+    "name": "BA / MA",
+    "h1": "BA & MA Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "B.A. and B.A. (Hons.) in Economics, English, Political Science, Sociology and Psychology, plus M.A. programmes, at a NAAC A+ university.",
+    "facts": ["NAAC A+", "NIRF #48", "BA · MA"],
+    "ovw": {
+      "eyebrow": "Humanities & social sciences",
+      "h2": "Read, research and argue <span class=\"mark\">your way forward.</span>",
+      "lede": "Three-year B.A. and B.A. (Hons.) programmes and two-year M.A. programmes, taught by the Department of Humanities & Social Sciences.",
+      "gains": [
+        ["Five disciplines", "Economics, English, Political Science, Sociology and Psychology."],
+        ["Honours depth", "B.A. (Hons.) adds advanced electives and a research project."],
+        ["Postgraduate study", "Two-year M.A. programmes for specialised and academic careers."],
+        ["Open to every stream", "Candidates from any 10+2 stream can apply for the B.A."]
+      ],
+      "careers": ["Civil services", "Public policy", "Media & journalism", "Teaching", "Counselling", "Human resources", "Social research"]
+    }
+  },
+
+  "law": {
+    "name": "Law",
+    "h1": "Law Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "BA LL.B. (Hons.), BBA LL.B. (Hons.), LL.B. (Hons.) and LL.M. at a School of Law approved by the Bar Council of India.",
+    "facts": ["BCI approved", "NAAC A+", "LL.B · LL.M"],
+    "stats": [["BCI", "Approved", "Bar Council of India"], ["A+", "NAAC grade", "Accredited in 2022"], ["5 Years", "Integrated LL.B.", "BA / BBA LL.B. (Hons.)"], ["#48", "NIRF 2025", "University category"]],
+    "ovw": {
+      "eyebrow": "School of Law",
+      "h2": "Integrated, graduate and <span class=\"mark\">master's law degrees.</span>",
+      "lede": "Five-year integrated BA LL.B. (Hons.) and BBA LL.B. (Hons.) after 10+2, the three-year LL.B. (Hons.) for graduates, and a one-year LL.M.",
+      "gains": [
+        ["Bar Council of India approved", "The School of Law is approved by the Bar Council of India."],
+        ["Two integrated routes", "Combine law with the arts (BA LL.B.) or business (BBA LL.B.) in one five-year degree."],
+        ["LL.M. specialisations", "Five LL.M. specialisations, including Intellectual Property & Technology Law."],
+        ["Full-time, on campus", "Moot courts, research and internships alongside classroom learning."]
+      ],
+      "careers": ["Advocate", "Corporate lawyer", "Legal advisor", "Judicial services", "Legal analyst", "IP & technology law", "Policy research"]
+    }
+  },
+
+  "hotelmanagement": {
+    "name": "Hotel Management",
+    "h1": "Hotel Management<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "BHM, B.Sc. in Hotel Management, MHM, diploma, certificate and executive programmes in hospitality at a NAAC A+ university in Dehradun.",
+    "facts": ["NAAC A+", "BHM · MHM", "Industry-integrated"],
+    "ovw": {
+      "eyebrow": "Hospitality management",
+      "h2": "Train for hotels, kitchens and <span class=\"mark\">guest experience.</span>",
+      "lede": "From short certificate courses in hotel operations to the three-year BHM and two-year MHM, the programmes cover front office, food production, F&B service and housekeeping.",
+      "gains": [
+        ["Every level", "Certificate, diploma, undergraduate, postgraduate and executive programmes."],
+        ["Industry-integrated diploma", "A Diploma in Hotel Management built with industry involvement."],
+        ["Freshers welcome", "No work experience needed for BHM or the hotel operations courses."],
+        ["Executive learning", "An Executive Development Program for working hospitality professionals."]
+      ],
+      "careers": ["Hotel operations", "Front office manager", "Chef & food production", "F&B manager", "Housekeeping manager", "Cruise & airline hospitality", "Event management"]
+    }
+  },
+
+  "aerospace": {
+    "name": "Aerospace Engineering",
+    "h1": "Aerospace Engineering<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "B.Tech Aerospace Engineering and B.Sc Aeronautics at a NAAC A+ university ranked #52 for Engineering in NIRF 2025.",
+    "facts": ["NIRF #52 Engineering", "NAAC A+", "B.Tech · B.Sc"],
+    "ovw": {
+      "eyebrow": "Aerospace engineering",
+      "h2": "Learn how aircraft and spacecraft <span class=\"mark\">fly, and are built.</span>",
+      "lede": "Study aerodynamics, propulsion, aircraft structures and flight mechanics, backed by labs and project work.",
+      "gains": [
+        ["Core aerospace foundations", "Aerodynamics, propulsion, structures and flight mechanics."],
+        ["Simulation & design", "CAD and computational tools used in aerospace design."],
+        ["Two degree routes", "A four-year B.Tech or a three-year B.Sc Aeronautics."],
+        ["Projects & research", "Faculty-led projects in a university with 240+ patents granted."]
+      ],
+      "careers": ["Aerospace design engineer", "Aircraft maintenance (MRO)", "Propulsion engineer", "CFD analyst", "Defence & space research", "Aviation operations"]
+    }
+  },
+
+  "biotech": {
+    "name": "Biotechnology",
+    "h1": "Biotechnology<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "B.Tech Biotechnology at a NAAC A+ university ranked #52 for Engineering in NIRF 2025.",
+    "facts": ["NIRF #52 Engineering", "NAAC A+", "B.Tech Biotech"],
+    "ovw": {
+      "eyebrow": "Biotechnology",
+      "h2": "Engineering meets <span class=\"mark\">life sciences.</span>",
+      "lede": "Study genetic engineering, bioprocess technology, molecular biology and bioinformatics, with hands-on laboratory work.",
+      "gains": [
+        ["Lab-first learning", "Practical work in molecular biology, microbiology and bioprocess labs."],
+        ["Interdisciplinary", "Engineering principles applied to biology, healthcare and agriculture."],
+        ["Research culture", "Projects alongside faculty at a university with 240+ patents granted."],
+        ["Room to grow", "A route into M.Tech, M.Sc and research careers."]
+      ],
+      "careers": ["Biotech research", "Bioprocess engineer", "Pharma & vaccines", "Bioinformatics analyst", "Quality control", "Food & agri-biotech"]
+    }
+  },
+
+  "civil": {
+    "name": "Civil Engineering",
+    "h1": "Civil Engineering<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "B.Tech and M.Tech programmes in Civil Engineering at a NAAC A+ university ranked #52 for Engineering in NIRF 2025.",
+    "facts": ["NIRF #52 Engineering", "NAAC A+", "B.Tech · M.Tech"],
+    "ovw": {
+      "eyebrow": "Civil engineering",
+      "h2": "Design the structures and cities <span class=\"mark\">of tomorrow.</span>",
+      "lede": "Structural, geotechnical, transportation and environmental engineering, with surveying, site work and modern design software.",
+      "gains": [
+        ["Core and specialised", "Structures, geotech, transportation, water resources and environment."],
+        ["Field experience", "Surveying, site visits and project work."],
+        ["Design software", "Industry tools for analysis, drafting and planning."],
+        ["UG and PG", "Four-year B.Tech options and two-year M.Tech programmes."]
+      ],
+      "careers": ["Structural engineer", "Site engineer", "Construction manager", "Urban planner", "Transportation engineer", "Public works & PSUs"]
+    }
+  },
+
+  "cse": {
+    "name": "B.Tech CSE",
+    "h1": "B.Tech CSE<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "B.Tech Computer Science & Engineering with tracks in AI & ML, Data Science and Cyber Security. The top offer was ₹61.99 L (Atlassian) for B.Tech CSE, Batch 2025.",
+    "facts": ["NIRF #52 Engineering", "₹61.99 L top offer", "NAAC A+"],
+    "stats": [["₹61.99 L", "Top package", "B.Tech CSE · Batch 2025"], ["#52", "NIRF 2025", "Engineering category"], ["A+", "NAAC grade", "Accredited in 2022"], ["240+", "Patents granted", "Research & innovation"]],
+    "ovw": {
+      "eyebrow": "Computer science & engineering",
+      "h2": "The department behind the <span class=\"mark\">₹61.99 L offer.</span>",
+      "lede": "Graduates of B.Tech CSE have been hired by Atlassian, Google, Microsoft and DE Shaw. Choose a specialisation in AI & ML, Data Science or Cyber Security.",
+      "gains": [
+        ["Specialisations", "AI & Machine Learning, Data Science, Cyber Security and more."],
+        ["Coding depth", "C, C++, Java and Python, with data structures, algorithms and problem-solving."],
+        ["Research & labs", "AI & High Performance Computing lab and faculty-led research projects."],
+        ["Top recruiters", "Offers from Atlassian, Google, Microsoft, DE Shaw and more."]
+      ],
+      "careers": ["Software engineer", "ML engineer", "Data scientist", "Cyber security analyst", "Cloud engineer", "Full-stack developer", "SDE at product companies"]
+    }
+  },
+
+  "ece": {
+    "name": "B.Tech ECE",
+    "h1": "B.Tech ECE<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "Electronics & Communication Engineering programmes at a NAAC A+ university ranked #52 for Engineering in NIRF 2025.",
+    "facts": ["NIRF #52 Engineering", "NAAC A+", "B.Tech · M.Tech"],
+    "ovw": {
+      "eyebrow": "Electronics & communication",
+      "h2": "Chips, signals and <span class=\"mark\">connected systems.</span>",
+      "lede": "Electronics, VLSI, embedded systems, communication networks and signal processing, with lab work at every stage.",
+      "gains": [
+        ["Core electronics", "Circuits, devices, VLSI and embedded systems."],
+        ["Communication systems", "Wireless, networks and signal processing."],
+        ["Hands-on labs", "Practical work from the first year."],
+        ["UG and PG", "B.Tech programmes and an M.Tech route."]
+      ],
+      "careers": ["VLSI design engineer", "Embedded systems engineer", "Telecom engineer", "IoT developer", "Network engineer", "Electronics R&D"]
+    }
+  },
+
+  "ee": {
+    "name": "Electrical Engineering",
+    "h1": "Electrical Engineering<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "B.Tech and M.Tech in Electrical Engineering at a NAAC A+ university ranked #52 for Engineering in NIRF 2025.",
+    "facts": ["NIRF #52 Engineering", "NAAC A+", "B.Tech · M.Tech"],
+    "ovw": {
+      "eyebrow": "Electrical engineering",
+      "h2": "Power the grid, the plant and <span class=\"mark\">the EV.</span>",
+      "lede": "Power systems, electrical machines, control systems and power electronics, with lab and project work.",
+      "gains": [
+        ["Power & machines", "Power systems, electrical machines and drives."],
+        ["Control & automation", "Control systems, PLCs and power electronics."],
+        ["Emerging energy", "Renewable energy and electric mobility topics."],
+        ["UG and PG", "A four-year B.Tech and a two-year M.Tech."]
+      ],
+      "careers": ["Power systems engineer", "Electrical design engineer", "Automation engineer", "EV & renewables", "PSU engineer", "Maintenance engineer"]
+    }
+  },
+
+  "me": {
+    "name": "Mechanical Engineering",
+    "h1": "Mechanical Engineering<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "B.Tech programmes in Mechanical Engineering at a NAAC A+ university ranked #52 for Engineering in NIRF 2025.",
+    "facts": ["NIRF #52 Engineering", "NAAC A+", "B.Tech ME"],
+    "ovw": {
+      "eyebrow": "Mechanical engineering",
+      "h2": "Design, build and <span class=\"mark\">make things move.</span>",
+      "lede": "Thermodynamics, machine design, manufacturing and robotics, with workshops, CAD and project work.",
+      "gains": [
+        ["Core mechanical", "Thermodynamics, fluid mechanics and machine design."],
+        ["Manufacturing", "Workshops, CAD/CAM and modern manufacturing processes."],
+        ["Automation", "Robotics and mechatronics topics."],
+        ["Project-based", "Design projects and competitions across the programme."]
+      ],
+      "careers": ["Design engineer", "Production engineer", "Automotive engineer", "HVAC engineer", "Robotics engineer", "PSU engineer"]
+    }
+  },
+
+  "engineering": {
+    "name": "Engineering",
+    "h1": "B.Tech Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "32 B.Tech and M.Tech programmes across 7 engineering departments. Ranked #52 for Engineering in NIRF 2025, with a top offer of ₹61.99 L (B.Tech CSE, Atlassian).",
+    "facts": ["NIRF #52 Engineering", "₹61.99 L top offer", "32 programmes"],
+    "stats": [["#52", "NIRF 2025", "Engineering category"], ["₹61.99 L", "Top package", "B.Tech CSE · Batch 2025"], ["6", "NBA-accredited", "Programmes"], ["240+", "Patents granted", "Research & innovation"]],
+    "ovw": {
+      "eyebrow": "School of engineering",
+      "h2": "Seven departments. <span class=\"mark\">One engineering campus.</span>",
+      "lede": "Computer Science, Electronics & Communication, Electrical, Mechanical, Civil, Aerospace and Biotechnology, all on the Dehradun campus.",
+      "gains": [
+        ["Broad choice", "32 programmes across 7 departments, from CSE specialisations to Aerospace."],
+        ["Accredited", "6 NBA-accredited programmes at a NAAC A+ university."],
+        ["Labs & research", "AI & HPC lab, computing centre and 240+ patents granted."],
+        ["Strong placements", "Engineers hired by Atlassian, Google, Microsoft, DE Shaw and more."]
+      ],
+      "careers": ["Software engineer", "Data scientist", "VLSI engineer", "Design engineer", "Site engineer", "Aerospace engineer", "Biotech engineer"]
+    }
+  },
+
+  "health": {
+    "name": "Health Sciences",
+    "h1": "Health Sciences<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "B.Sc Nursing, Physiotherapy (BPT), Optometry, Medical Lab Technology and 10 more allied health programmes at a NAAC A+ university.",
+    "facts": ["NAAC A+", "NIRF #48", "14 programmes"],
+    "ovw": {
+      "eyebrow": "Paramedical & nursing",
+      "h2": "Clinical skills for <span class=\"mark\">healthcare careers.</span>",
+      "lede": "Undergraduate programmes in nursing, physiotherapy, optometry, laboratory and imaging technology, anaesthesia, dialysis, critical care, cardiac perfusion and clinical psychology.",
+      "gains": [
+        ["14 programmes", "Nursing, BPT, BMLT, BMRIT, Optometry, Critical Care and more."],
+        ["Clinical exposure", "Hospital training as part of the programmes."],
+        ["Lab-based learning", "Laboratory, imaging and technology-focused practical work."],
+        ["Growing field", "Allied health professionals are in demand across hospitals and diagnostics."]
+      ],
+      "careers": ["Staff nurse", "Physiotherapist", "Medical lab technologist", "Radiology technologist", "Optometrist", "Dialysis technologist", "Critical care technologist"]
+    }
+  },
+
+  "science": {
+    "name": "Science",
+    "h1": "B.Sc & M.Sc Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "18 B.Sc and M.Sc programmes in Biosciences, Microbiology, Food Science & Technology, Allied Sciences and Earth Sciences, at a NAAC A+ university.",
+    "facts": ["NAAC A+", "NIRF #48", "18 programmes"],
+    "ovw": {
+      "eyebrow": "Sciences",
+      "h2": "Lab science with <span class=\"mark\">real-world uses.</span>",
+      "lede": "Three-year B.Sc and B.Sc (Hons.) and two-year M.Sc programmes across five science departments.",
+      "gains": [
+        ["Five departments", "Biosciences, Microbiology, Food Science & Technology, Allied Sciences and Earth Sciences."],
+        ["Honours & research", "B.Sc (Hons.) tracks add depth and a research project."],
+        ["Postgraduate study", "M.Sc programmes for specialist and research careers."],
+        ["Lab-intensive", "Practical work across microbiology, food and life sciences."]
+      ],
+      "careers": ["Research associate", "Microbiologist", "Food technologist", "Quality analyst", "Environmental consultant", "Geoscientist", "Lab scientist"]
+    }
+  },
+
+  "online": {
+    "name": "Online",
+    "h1": "Online Degrees<br><span class=\"hl\">Admissions 2027–28</span>",
+    "lede": "UGC-entitled online BCA, BBA, B.Com (Hons.), MCA and MBA from Graphic Era (Deemed to be University). Study from anywhere, on your schedule.",
+    "facts": ["UGC-entitled", "AICTE · DEB-UGC", "5 programmes"],
+    "stats": [["5", "Online degrees", "UG & PG"], ["A+", "NAAC grade", "Accredited in 2022"], ["UGC", "Entitled", "Online education"], ["70 : 30", "Assessment", "Term-end : continuous"]],
+    "ovw": {
+      "eyebrow": "Graphic Era Online",
+      "h2": "A recognised degree, <span class=\"mark\">on your schedule.</span>",
+      "lede": "Live online sessions, recorded lectures and an LMS, with term-end examinations held online. Built for working professionals and students who can't attend full-time classes.",
+      "kf": [["5", "Programmes"], ["3 Years", "UG duration"], ["2 Years", "PG duration"], ["Online", "Exams"]],
+      "gains": [
+        ["Recognised", "Approved by UGC for online education (Entitled category); programmes approved by AICTE and DEB-UGC."],
+        ["Flexible duration", "UG programmes run 3 years (up to 6); PG programmes run 2 years (up to 5)."],
+        ["Live + recorded", "Live sessions, recorded lectures, an LMS and guest lectures by industry experts."],
+        ["Study alongside work", "Earn an additional degree alongside a job or a full-time course."]
+      ],
+      "careers": ["Career growth at work", "Management roles", "Software development", "Finance & accounting", "Higher studies"]
+    },
+    "noCampus": true
+  },
+
+  "international": {
+    "name": "International",
+    "h1": "International Admissions<br><span class=\"hl\">Open 2027–28</span>",
+    "lede": "Study nursing, physiotherapy and allied health sciences in Dehradun, India, at a NAAC A+ university ranked #48 in NIRF 2025.",
+    "facts": ["NAAC A+", "NIRF #48", "Dehradun, India"],
+    "ovw": {
+      "eyebrow": "International students",
+      "h2": "Your health sciences degree, <span class=\"mark\">in India.</span>",
+      "lede": "Undergraduate programmes in nursing, physiotherapy, medical laboratory technology, radiotherapy, operation theatre and cardiovascular technology, with on-campus hostels.",
+      "gains": [
+        ["Recognised university", "UGC approved, NAAC A+ and ranked #48 among universities in NIRF 2025."],
+        ["Clinical programmes", "Six health sciences degrees with practical training."],
+        ["Campus living", "On-campus hostels in Dehradun, at the foothills of the Himalayas."],
+        ["Admissions support", "Counsellors guide you through eligibility, documents and joining."]
+      ],
+      "careers": ["Nurse", "Physiotherapist", "Medical lab technologist", "Radiotherapy technologist", "OT technologist", "Cardiovascular technologist"]
+    }
+  },
+
+  "nepal": {
+    "name": "Nepal",
+    "h1": "Admissions Open<br><span class=\"hl\">2027–28</span>",
+    "lede": "Students from Nepal can apply to 140+ undergraduate, postgraduate and diploma programmes at Graphic Era (Deemed to be University), Dehradun, a NAAC A+ university.",
+    "facts": ["NAAC A+", "NIRF #48", "140+ programmes"]
+  },
+
+  "admissions2026": {
+    "name": "",
+    "h1": "Admissions Open<br><span class=\"hl\">2027–28</span>",
+    "lede": "Apply to 140+ undergraduate, postgraduate, diploma and certificate programmes at a NAAC A+ university."
+  }
+}

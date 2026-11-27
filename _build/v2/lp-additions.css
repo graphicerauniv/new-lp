@@ -1,0 +1,137 @@
+
+/* =====================================================================
+   19 Course landing pages (/lp/<slug>/) – additions to the visit-page design
+   Built into assets/v2/css/style.css by _build/build.js. Edit here, not there.
+   ===================================================================== */
+:root{--indigo:var(--blue);--lav-1:var(--sky);--yellow:var(--gold);--error:#DC2626;--bg:var(--mist)}
+.hidden{display:none!important}
+
+/* ---- enquiry card for the NoPaperForms widget and the OTP form (same look as the EduLeap theme) */
+.slot__head{position:relative;padding:20px 20px 32px;color:#fff;overflow:hidden;
+  background:repeating-radial-gradient(circle at 108% -12%,transparent 0 13px,rgba(245,183,0,.17) 13px 14px),radial-gradient(90% 130% at 0% 0%,rgba(59,107,255,.42),transparent 62%),linear-gradient(135deg,var(--navy) 0%,var(--ink) 100%)}
+.slot__head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;background:#fff;clip-path:polygon(0 100%,0 62%,5% 34%,10% 58%,17% 12%,25% 52%,32% 28%,40% 64%,48% 16%,56% 56%,63% 30%,71% 66%,79% 22%,87% 58%,93% 36%,100% 62%,100% 100%)}
+.slot__badge{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;background:rgba(245,183,0,.16);border:1px solid rgba(245,183,0,.4);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2)}
+.slot__title{font-family:var(--display);font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.slot__sub{margin-top:2px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.74)}
+.slot__facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.slot__facts li{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:11.5px;font-weight:600;line-height:1.5;color:rgba(255,255,255,.9)}
+.slot__facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.slot__body{padding:6px 14px 16px;background:#fff}
+.npf-slot{position:relative;min-height:var(--npf-h,590px)}
+.npf-slot:empty::before{content:"Loading application form…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;background:var(--mist);border-radius:14px}
+.npf-slot iframe{width:100%!important;border:0}
+
+/* OTP lead form (assets/js/form.js + otp-handler.js keep working: ids and names are unchanged) */
+.lead{display:grid;gap:8px;padding:6px 6px 0}
+.lead .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.lead .field{display:grid;gap:3px;min-width:0}
+.lead label:not(.consent){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lead input:not([type=checkbox]),.lead select{width:100%;height:44px;padding:0 12px;font-size:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--mist);color:var(--text);transition:border-color .2s,box-shadow .2s,background .2s}
+.lead select{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23123274' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+.lead select:disabled{opacity:.6}
+.lead input::placeholder{color:#6B7690}
+.lead input:focus,.lead select:focus{outline:0;border-color:var(--blue);background-color:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.14)}
+.lead .err{font-size:11.5px;line-height:1.3;color:var(--error)}
+.lead .phone-row{display:flex;gap:8px}
+.lead .phone-row input{flex:1;min-width:0}
+.verify-btn{flex-shrink:0;height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.verify-btn:disabled{opacity:.45;cursor:not-allowed}
+.verify-btn.bg-green-600{background:var(--ok);opacity:1}
+#phone.border-green-500{border-color:var(--ok);background:#EEF7F1}
+.lead .consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.4;color:var(--muted);cursor:pointer}
+.lead .consent input{margin-top:2px;width:16px;height:16px;accent-color:var(--navy);flex:none}
+.lead__submit{width:100%;height:48px;margin-top:4px;border:0;border-radius:999px;background:linear-gradient(100deg,var(--navy) 0%,var(--blue) 100%);color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 14px 26px -14px rgba(29,78,216,.85);transition:transform .2s,box-shadow .2s}
+.lead__submit:hover{transform:translateY(-1px)}
+.lead__submit::after{content:"→";margin-left:10px;color:var(--gold-2)}
+
+/* OTP modal and toasts: otp-handler.js / form.js build them with these utility class names */
+.fixed{position:fixed}.inset-0{inset:0}.flex{display:flex}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:8px}.top-4{top:16px}.right-4{right:16px}.z-\[10000\]{z-index:10000}
+.bg-white{background:#fff}.bg-red-500{background:#d32f2f}.bg-green-500{background:#2e7d32}.bg-blue-50{background:var(--sky)}.text-white{color:#fff}.text-gray-400{color:#9ca3af}.text-gray-600{color:#4b5563}.text-gray-800{color:#1f2937}.text-blue-600{color:var(--blue)}.text-blue-800{color:var(--navy)}.text-red-500{color:var(--error)}
+.rounded{border-radius:6px}.rounded-lg{border-radius:14px}.shadow-lg,.shadow-2xl{box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.p-3{padding:12px}.p-6{padding:24px}.px-6{padding-left:24px;padding-right:24px}.py-3{padding-top:12px;padding-bottom:12px}.mx-4{margin-left:16px;margin-right:16px}.mb-2{margin-bottom:8px}.mb-4{margin-bottom:16px}.mb-6{margin-bottom:24px}.mt-2{margin-top:8px}.mt-4{margin-top:16px}.space-y-3>*+*{margin-top:12px}
+.max-w-md{max-width:28rem}.w-full{width:100%}.w-3{width:12px}.h-3{height:12px}.w-5{width:20px}.h-5{height:20px}.w-6{width:24px}.h-6{height:24px}.w-12{width:44px}.h-12{height:48px}.inline-block{display:inline-block}
+.text-xs{font-size:12px;line-height:16px}.text-sm{font-size:14px;line-height:20px}.text-xl{font-size:20px;line-height:28px}.text-2xl{font-size:24px}.text-center{text-align:center}.font-semibold{font-weight:600}.font-bold{font-weight:700}
+.border-2{border:2px solid #d1d5db}.opacity-25{opacity:.25}.opacity-75{opacity:.75}
+.animate-spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#otpModal{z-index:10000;background:rgba(6,17,43,.6)}
+#otpModal button{background:none;border:0;cursor:pointer;color:inherit}
+#otpModal h3{font-family:var(--display);color:var(--navy)}
+#otpModal #verifyOtpBtn{background:var(--navy);color:#fff;border-radius:999px;padding:12px;font-weight:700}
+#otpModal #verifyOtpBtn:hover{background:var(--gold);color:var(--ink)}
+#otpModal #verifyOtpBtn:disabled{opacity:.5}
+#otpModal #resendOtpBtn{color:var(--blue);font-weight:600}#otpModal #resendOtpBtn:disabled{color:#9ca3af}
+.otp-digit:focus{outline:none;border-color:var(--blue)}
+
+/* ---- 01 programme overview: key facts + highlights */
+.ovw__grid{display:grid;gap:40px}
+.ovw__grid>*{min-width:0}
+.ovw .h2{overflow-wrap:break-word}
+.kf{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kf li{display:grid;gap:2px;align-content:start;padding:16px;border-radius:18px;background:var(--mist);border:1px solid var(--line)}
+.kf b{font-family:var(--display);font-size:clamp(20px,5.4vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.kf span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kf li:first-child{background:linear-gradient(140deg,var(--navy),var(--ink));border-color:var(--navy)}
+.kf li:first-child b{color:var(--gold)}.kf li:first-child span{color:rgba(255,255,255,.7)}
+.gains{display:grid;gap:10px;counter-reset:g}
+.gain{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -34px rgba(10,27,63,.6)}
+.gain::before{counter-increment:g;content:counter(g,decimal-leading-zero);width:44px;height:44px;border-radius:14px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:14px}
+.gain:hover::before{background:var(--ink);color:var(--gold)}
+.gain h3{font-family:var(--display);font-size:16.5px;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.gain p{font-size:14px;color:var(--muted);margin-top:3px}
+.careers{margin-top:28px}
+.careers p{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.careers ul{display:flex;flex-wrap:wrap;gap:8px}
+.careers li{padding:7px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:14px;font-weight:600;color:var(--ink)}
+.careers li:nth-child(3n+1){border-color:rgba(245,183,0,.6);background:var(--cream)}
+
+/* ---- 02 programme cards (single-department pages) */
+.pcards{display:grid;gap:12px;margin-top:12px}
+.pcards>li{display:flex}
+.pcard{flex:1;position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line);text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.pcard:hover{transform:translateY(-3px);border-color:#C9D5F0;box-shadow:0 24px 40px -28px rgba(10,27,63,.55)}
+.pcard__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcard__lv{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--sky);padding:3px 9px;border-radius:999px}
+.pcard__yr{font-size:12.5px;font-weight:600;color:var(--muted)}
+.pcard h3{font-family:var(--display);font-size:17px;font-weight:650;line-height:1.3;letter-spacing:-.01em}
+.pcard p{font-size:13.5px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcard__go{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--navy)}
+.pcard__go svg{transition:transform .25s var(--ease)}
+.pcard:hover .pcard__go svg{transform:translateX(4px)}
+.pcard--hi{background:linear-gradient(150deg,var(--navy),var(--ink));border-color:var(--navy);color:#fff}
+.pcard--hi p{color:rgba(255,255,255,.75)}.pcard--hi .pcard__yr{color:rgba(255,255,255,.7)}
+.pcard--hi .pcard__lv{background:var(--gold);color:var(--ink)}.pcard--hi .pcard__go{color:var(--gold-2)}
+.xp__panel--all{display:block!important}
+
+/* ---- 04 placements: course-specific achievers (4 cards) */
+.arch__frame--cut{background:linear-gradient(180deg,#fff,#FFF3CC)}
+.arch__frame--cut img{object-fit:cover;object-position:50% 0}
+.arch__co{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:8px;background:#fff}
+.arch__co img{height:20px;width:auto}
+.place__note{margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.6);max-width:70ch}
+
+/* ---- thank-you page */
+.ty{padding:calc(var(--hdr) + 60px) 0 90px;text-align:center}
+.ty__tick{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-size:36px;box-shadow:0 0 0 10px rgba(245,183,0,.18)}
+.ty .hero__title{max-width:16ch;margin-inline:auto}
+.ty .hero__lede{margin-inline:auto}
+.ty__steps{display:grid;gap:12px;margin:36px auto 0;max-width:900px;text-align:left}
+.ty__steps li{padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--gold);color:rgba(255,255,255,.8);font-size:14.5px}
+.ty__steps b{display:block;color:#fff;font-family:var(--display);font-size:17px;margin-bottom:2px}
+.ty .hero__ctas{justify-content:center}
+
+@media (min-width:560px){
+  .kf{grid-template-columns:repeat(4,1fr)}
+  .gains{grid-template-columns:1fr 1fr}
+  .pcards{grid-template-columns:1fr 1fr}
+  .ty__steps{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:861px){
+  .ovw__grid{grid-template-columns:1.05fr .95fr;gap:72px;align-items:start}
+  .ovw__side{position:sticky;top:120px}
+  .gain{padding:22px}
+  .pcards{grid-template-columns:repeat(3,1fr);gap:16px}
+  .pcard{padding:22px}
+  .arches--4{grid-template-columns:repeat(4,1fr)}
+  .slot__head{padding:20px 22px 32px}
+  .slot__body{padding:6px 16px 18px}
+}

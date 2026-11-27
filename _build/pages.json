@@ -919,9 +919,27 @@
    "Managements"
   ],
   "form": {
-   "type": "npf",
-   "key": "cfeba00db1c68a1bcb17f6659bbe6a71",
-   "height": "590px"
+   "type": "eduleap",
+   "npfKeyBefore": "cfeba00db1c68a1bcb17f6659bbe6a71",
+   "attrs": {
+    "data-widget-key": "mba-landing-page",
+    "data-tenant": "graphic-era",
+    "data-api-url": "https://staff-crm.vsilabs.co/api/leads/ingest/widget",
+    "data-campus": "Graphic Era",
+    "data-theme": "light",
+    "data-primary-color": "#059669",
+    "data-title": "Enquire Now",
+    "data-subtitle": "Take the first step towards your future. Speak with an admissions advisor.",
+    "data-button-text": "Submit Inquiry",
+    "data-fields": "lastname,interest,city,state,remarks",
+    "data-scope-level": "course",
+    "data-institution-id": "b23a2456-c5f8-4662-8196-0370fe396490",
+    "data-course-type-id": "b472763f-8944-4fb9-9815-4a3fd4de5916",
+    "data-scoped-campus-id": "30890ee4-323f-4b9d-a3df-9da45024a133",
+    "data-department-id": "3b6d3cfc-dbc0-492a-b771-4349eb2a9e46",
+    "data-academic-level-id": "902e2eca-1785-42d0-9f35-b9c9680cba23",
+    "data-success-message": "Thank you! Your information has been received. Our admissions team will be in touch shortly."
+   }
   },
   "track": {
    "scripts": [

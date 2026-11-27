@@ -1,0 +1,483 @@
+{
+ "admissions2026": [
+  {
+   "q": "Is there hostel accommodation available?",
+   "a": "Yes, the university provides comfortable hostel facilities for both boys and girls with modern amenities and a safe campus environment."
+  },
+  {
+   "q": "What placement opportunities are available?",
+   "a": "Graphic Era has a strong placement record with top recruiters like Amazon, Microsoft, Adobe, and Deloitte visiting the campus every year. The highest package has gone up to ₹61.99 LPA."
+  },
+  {
+   "q": "How can I apply for admission?",
+   "a": "Fill the enquiry form on this page and an admission counsellor will call you. You can also apply through the official admissions portal or at the campus. Admissions are open for 2027–28."
+  }
+ ],
+ "aerospace": [
+  {
+   "q": "What is the scope of Aerospace Engineering?",
+   "a": "Aerospace engineers work in aircraft design, spacecraft systems, defense organizations (ISRO, DRDO, HAL), aviation companies, and research institutions."
+  },
+  {
+   "q": "What facilities are available for Aerospace students?",
+   "a": "Advanced wind tunnels, CAD/CAM labs, flight simulators, propulsion labs, and workshops with modern manufacturing equipment."
+  },
+  {
+   "q": "Are there internship opportunities with ISRO or DRDO?",
+   "a": "Yes, our students regularly get internship opportunities with ISRO, DRDO, HAL, NAL, and private aerospace companies through our industry partnerships."
+  },
+  {
+   "q": "What subjects are covered in Aerospace Engineering?",
+   "a": "Aerodynamics, Aircraft Structures, Propulsion Systems, Flight Mechanics, Avionics, Space Technology, and Computational Fluid Dynamics among others."
+  }
+ ],
+ "arts": [
+  {
+   "q": "What arts and humanities programs does Graphic Era offer?",
+   "a": "Graphic Era (Deemed to be University) offers three-year B.A. and B.A. (Hons.) programs in Economics, English, Political Science, Sociology and Psychology, along with a general B.A., and two-year M.A. programs in Economics, English, Political Science, Sociology and Applied Psychology. The programs span literature, social sciences and behavioural sciences, with options for both broad study and honours-level specialisation."
+  },
+  {
+   "q": "What is the eligibility for B.A. and B.A. (Hons.) admission?",
+   "a": "B.A. and B.A. (Hons.) admission is open to candidates who have passed the 10+2 examination from a recognised board in any stream. Admission is generally based on merit in the qualifying examination, with provisional admission offered on projected scores."
+  },
+  {
+   "q": "What is the eligibility for M.A. admission?",
+   "a": "M.A. programs require a bachelor's degree in a relevant discipline from a recognised university, so an M.A. in Economics or English expects a related subject at graduation level. Admission is merit-based on the qualifying examination."
+  },
+  {
+   "q": "What is the difference between a B.A. and a B.A. (Hons.) program?",
+   "a": "Both are three-year undergraduate degrees, but the B.A. (Hons.) offers greater depth in a single discipline, advanced electives and a stronger research component, usually including a research project. The Hons. track suits students aiming at specialised careers, research or postgraduate study, while the general B.A. gives broad exposure across humanities subjects."
+  },
+  {
+   "q": "How do I apply for arts admission 2027–28 at Graphic Era?",
+   "a": "Candidates apply online through the official Graphic Era admissions portal by completing the application form and uploading the required documents, with seats allotted on merit. Program-wise eligibility and fee structures are available on the official Graphic Era website."
+  },
+  {
+   "q": "What career opportunities follow a B.A. or M.A. degree?",
+   "a": "Arts and social science graduates pursue careers in civil services, public policy, media and journalism, education, counselling and psychology, human resources, social research and the development sector. Honours and master's degrees also open pathways into research, academia and doctoral study, while subjects like Economics and Psychology lead to analytics, corporate and clinical roles."
+  }
+ ],
+ "bba": [],
+ "biotech": [
+  {
+   "q": "What are the eligibility criteria for B.Tech Biotechnology?",
+   "a": "Candidates should have passed 10+2 with Physics, Chemistry, and Mathematics/Biology with minimum 50% marks. Admission is through GECET or other national/state level entrance exams."
+  },
+  {
+   "q": "What are the career opportunities after Biotechnology?",
+   "a": "Graduates can work in pharmaceutical companies, research laboratories, healthcare institutions, biotech firms, food processing industries, and environmental agencies. Research and higher studies opportunities are also available."
+  },
+  {
+   "q": "Does the program include practical training and internships?",
+   "a": "Yes, our Biotechnology program includes extensive laboratory work, industry visits, and mandatory internships with leading biotech and pharmaceutical companies."
+  },
+  {
+   "q": "What facilities are available for Biotechnology students?",
+   "a": "State-of-the-art laboratories with modern equipment, research facilities, microbiology labs, genetic engineering labs, and access to industry-standard software and tools."
+  }
+ ],
+ "civil": [
+  {
+   "q": "What are the career options in Civil Engineering?",
+   "a": "Construction companies, infrastructure development, government departments (PWD, CPWD), consultancy firms, project management, and research in structural engineering and urban planning."
+  },
+  {
+   "q": "What practical training is provided?",
+   "a": "Surveying camps, site visits to major construction projects, internships with leading construction companies, and hands-on training in labs for concrete testing, soil mechanics, and CAD."
+  },
+  {
+   "q": "Are there opportunities for higher studies and research?",
+   "a": "Yes, students can pursue M.Tech in various specializations, PhD programs, and international collaborations for research in sustainable construction and smart cities."
+  },
+  {
+   "q": "What software will I learn?",
+   "a": "AutoCAD, STAAD Pro, ETABS, Revit, ANSYS, and other industry-standard civil engineering software for design and analysis."
+  }
+ ],
+ "commerce": [
+  {
+   "q": "Which B.Com programs are offered at Graphic Era University?",
+   "a": "Graphic Era (Deemed to be University), Dehradun offers a full range of undergraduate commerce programs including B.Com (Hons.), B.Com (Hons.) with Research, B.Com (Hons.) Banking & Finance, and B.Com (Hons.) Accounting, Auditing & Taxation. Students aiming for global professional careers can choose integrated pathways such as B.Com with ACCA, B.Com with CMA, or B.Com with CPA, which combine the degree with international certification training. A skill-focused B.Voc in Banking, Financial Services & Insurance (BFSI) is also available. All programs are 3-year UG degrees offered under a UGC-approved, NAAC A+ accredited university ranked 48 among India's top universities by NIRF 2025."
+  },
+  {
+   "q": "What is the eligibility and admission process for B.Com admission 2027–28?",
+   "a": "Candidates who have completed 10+2 from a recognised board are eligible to apply for B.Com admission 2027–28 at Graphic Era. No entrance exam is mandatory for most commerce programs. Admission is direct and merit-based, and the entire application can be completed online in minutes. Students from anywhere in India can apply; hostel facilities are available for outstation students. Those seeking scholarships can additionally appear for GECET (Graphic Era Common Entrance Test), which offers tuition fee waivers of up to 100% based on performance."
+  },
+  {
+   "q": "What are the B.Com fees and scholarships at Graphic Era?",
+   "a": "Through GECET (Graphic Era Common Entrance Test), students can earn up to a 100% tuition fee waiver. There is additional support of 10% for female candidates and a 5% tuition fee waiver for wards of defence personnel. The application fee is ₹1,500, payable online via UPI, card or net banking. Programme-wise fees are shared during counselling after you apply."
+  },
+  {
+   "q": "How are placements for B.Com students at Graphic Era?",
+   "a": "Graphic Era has a consistently strong placement record across its commerce and management programs. In the 2024–25 season, the university recorded 2,300+ offers, with the highest package of ₹61.99 LPA at Atlassian. B.Com graduates are recruited for roles in banking, financial services, accounting, auditing, taxation, fintech, and corporate analysis by leading companies, supported by a dedicated placement cell, pre-placement training, and a 70,000+ strong alumni network."
+  },
+  {
+   "q": "Can I do B.Com with ACCA, CMA, or CPA at Graphic Era?",
+   "a": "Yes. Graphic Era is among the few universities in North India offering integrated B.Com programs with ACCA (UK), CMA (US), and CPA (US) pathways. These programs embed professional certification coursework into the regular 3-year degree, so you prepare for global accounting qualifications alongside your graduation, saving years compared to pursuing them separately. This makes the program a strong choice for students targeting careers with Big 4 firms, multinational banks, and global finance roles, in India or abroad."
+  },
+  {
+   "q": "Why is Graphic Era considered one of the best commerce colleges in Dehradun, Uttarakhand?",
+   "a": "Graphic Era (Deemed to be University) is ranked 48 among India's top universities by NIRF 2025 and is NAAC A+ accredited, placing it among the best universities in Uttarakhand for commerce education. Students learn from faculty drawn from IIMs, IITs, and top corporates, on a 25+ acre campus in Dehradun with modern labs, library, and hostel facilities. The combination of national rankings, professional certification pathways, scholarships, and a proven placement record makes it a preferred destination for B.Com aspirants across India."
+  }
+ ],
+ "computer-application": [
+  {
+   "q": "What is the BCA course at Graphic Era, and is it among the top BCA colleges in Dehradun?",
+   "a": "BCA (Bachelor of Computer Applications) at Graphic Era (Deemed to be University) is a three-year undergraduate program covering programming, databases, networking and emerging technologies, with specializations in AI & Data Science and Cyber Security. As one of the leading BCA colleges in Dehradun and a recognised BCA college in Uttarakhand, it pairs a strong BCA course in Dehradun with modern labs, experienced faculty and placement support."
+  },
+  {
+   "q": "What is the BCA eligibility after 12th?",
+   "a": "For BCA eligibility after 12th, candidates must have passed the 10+2 examination from a recognised board. Students from any stream can apply, with subject requirements such as Mathematics or Computer Science considered as per university norms. Admission is generally based on merit in the qualifying examination."
+  },
+  {
+   "q": "What is the BCA admission process, and how do I apply for BCA admission in Dehradun?",
+   "a": "The BCA admission process is simple and largely online. For BCA admission in Dehradun, candidates fill the application form on the official Graphic Era admissions portal, upload the required documents, and are selected on merit in the 10+2 qualifying examination, with provisional admission offered on projected scores."
+  },
+  {
+   "q": "What are the BCA admission fees at Graphic Era?",
+   "a": "BCA admission fees vary by program, as the specialised AI & Data Science and Cyber Security tracks differ from the general BCA. The most accurate and current BCA admission fees and fee structures are published on the official Graphic Era fee page."
+  },
+  {
+   "q": "What specializations are offered in the BCA program?",
+   "a": "Graphic Era offers BCA and BCA (Hons.), along with BCA (Hons.) in Artificial Intelligence and Data Science, BCA in Cyber Security and BCA (Hons.) in Cyber Security. This lets students choose between a broad computing foundation and specialised, high-demand tracks in AI, data science and security."
+  },
+  {
+   "q": "What career opportunities follow a BCA degree?",
+   "a": "BCA graduates work as software developers, web and app developers, data analysts, cyber security analysts and IT consultants across technology, finance, e-commerce and consulting. The AI & Data Science and Cyber Security specializations open focused roles in machine learning, analytics, ethical hacking and security, and the degree also leads to an MCA or other postgraduate study."
+  }
+ ],
+ "cse": [
+  {
+   "q": "What specializations are available in CSE?",
+   "a": "We offer specializations in AI & ML, Data Science, Cyber Security, Cloud Computing, IoT, and Blockchain Technology."
+  },
+  {
+   "q": "What is the placement record for CSE graduates?",
+   "a": "B.Tech CSE graduates have been hired by Atlassian, Google, Microsoft, DE Shaw and Amazon. The top offer for Batch 2025 was ₹61.99 L at Atlassian, and Batch 2026 offers include ₹61.36 L at Google and ₹47.88 L at Amazon."
+  },
+  {
+   "q": "Are there research opportunities in CSE?",
+   "a": "Yes, students can participate in research projects, publish papers, and work with faculty on cutting-edge technologies in AI, ML, cybersecurity, and other emerging fields."
+  },
+  {
+   "q": "What coding languages will I learn?",
+   "a": "Students learn C, C++, Java, Python, JavaScript, and other modern programming languages. Focus is also on data structures, algorithms, and problem-solving skills."
+  }
+ ],
+ "ece": [
+  {
+   "q": "What is the difference between ECE and EEE?",
+   "a": "ECE focuses on electronics, communication systems, signal processing, and embedded systems, while EEE deals with electrical power systems, machines, and control systems."
+  },
+  {
+   "q": "What are the placement opportunities?",
+   "a": "ECE graduates are recruited by telecom companies, electronics manufacturers, IT firms, embedded systems companies, and semiconductor industries with competitive packages."
+  },
+  {
+   "q": "What technologies will I learn?",
+   "a": "VLSI Design, Embedded Systems, IoT, Wireless Communication, Digital Signal Processing, Microcontrollers, and PCB design."
+  },
+  {
+   "q": "Are there research opportunities in ECE?",
+   "a": "Yes, research opportunities in 5G/6G technologies, IoT, VLSI, signal processing, communication systems, and semiconductor devices."
+  }
+ ],
+ "ee": [
+  {
+   "q": "What are the job opportunities for Electrical Engineers?",
+   "a": "Power generation and distribution companies, manufacturing industries, automation firms, renewable energy sector, railways, and government organizations like NTPC, BHEL, and Power Grid."
+  },
+  {
+   "q": "What specializations are available?",
+   "a": "Power Systems, Control Systems, Power Electronics, Renewable Energy, Electric Vehicles, and Smart Grid Technologies."
+  },
+  {
+   "q": "Is there focus on renewable energy?",
+   "a": "Yes, we have dedicated courses and labs for solar energy, wind energy, and other renewable energy technologies, preparing students for the green energy transition."
+  },
+  {
+   "q": "What lab facilities are available?",
+   "a": "Power electronics lab, electrical machines lab, control systems lab, renewable energy lab, PLC lab, and high voltage lab with modern equipment."
+  }
+ ],
+ "engineering": [
+  {
+   "q": "What engineering courses does GEU offer?",
+   "a": "GEU offers B.Tech in Computer Science and Engineering (CSE), AI & Data Science, AI & ML, Cybersecurity, CSE Cybersecurity, and CSE Hindi. These programs span four years with core subjects like programming, data structures, networks, and electives in AI and cybersecurity for hands-on tech careers."
+  },
+  {
+   "q": "What is the process for B.Tech admission at Graphic Era University?",
+   "a": "BTech admission at GEU is merit-based on Class 12 PCM marks, JEE Main percentile, or CUET scores. Apply online via the university portal. It is worth noting that no JEE is compulsory for all seats. Eligible candidates, those who studied PCM with Maths, complete enrollment post-selection for 2027–28 intake."
+  },
+  {
+   "q": "Is there hostel accommodation for GEU Engineering students?",
+   "a": "Yes, GEU provides separate hostels for engineering students with modern rooms, Wi-Fi, mess facilities, laundry services, and 24/7 security. Fees vary by sharing type and priority is generally given to outstation students."
+  },
+  {
+   "q": "What is lateral entry in BTech at GEU and who qualifies?",
+   "a": "Lateral entry in B.Tech at GEU allows diploma holders to join directly in the second year. Candidates with a 3-year engineering diploma and at least 50% aggregate can apply through university merit or entrance criteria."
+  },
+  {
+   "q": "What is the placement record for BTech programs at GEU?",
+   "a": "GEU BTech programs have strong placements with recruiters like Amazon, Microsoft, Google, and Walmart. Students receive training, internships, and placement support for roles in software development, data science, and cybersecurity."
+  },
+  {
+   "q": "What is the M.Tech CSE program at GEU?",
+   "a": "GEU's M.Tech CSE is a 2-year postgraduate program focusing on advanced topics like algorithms, AI, machine learning, cybersecurity, big data, and cloud computing. The program includes labs, research thesis, and industry projects."
+  }
+ ],
+ "health": [
+  {
+   "q": "Is there hostel accommodation available?",
+   "a": "Yes, the university provides comfortable hostel facilities for both boys and girls with modern amenities and a safe campus environment."
+  },
+  {
+   "q": "What placement opportunities are available?",
+   "a": "Graphic Era has a strong placement record with top recruiters like Amazon, Microsoft, Adobe, and Deloitte visiting the campus every year. The highest package has gone up to ₹61.99 LPA."
+  },
+  {
+   "q": "How can I apply for admission?",
+   "a": "Fill the enquiry form on this page and an admission counsellor will call you. You can also apply through the official admissions portal or at the campus. Admissions are open for 2027–28."
+  }
+ ],
+ "hotelmanagement": [
+  {
+   "q": "Which Hotel Management programs are offered at Graphic Era (Deemed to be University)?",
+   "a": "Graphic Era offers Hospitality Management programs including BHM, Hotel Operations, and MHM. These programs are designed to prepare students for careers in hotels, food service, tourism, and guest experience management."
+  },
+  {
+   "q": "What is the eligibility criteria for Hotel Management admission at GEU?",
+   "a": "Eligibility depends on the program level. Undergraduate applicants should have completed 10+2 from a recognised board, while postgraduate applicants should hold a relevant bachelor’s degree from a recognised university."
+  },
+  {
+   "q": "Is work experience required for Hotel Management admission?",
+   "a": "No, work experience is not mandatory for admission. Freshers can apply for BHM and Hotel Operations, while graduates can apply for MHM based on the required academic eligibility."
+  },
+  {
+   "q": "What is the duration of the Hotel Management programs?",
+   "a": "The available durations shown on this page are 3 years for BHM, 2 years for MHM, and variable duration for the Hotel Operations certificate course."
+  },
+  {
+   "q": "Does Graphic Era (Deemed to be University) provide Hotel Management placements?",
+   "a": "Yes. Graphic Era provides placement support for students, helping Hotel Management learners explore opportunities across hospitality, hotels, food service, travel, and related service sectors."
+  },
+  {
+   "q": "How can I apply for Hotel Management admission at GEU?",
+   "a": "You can apply online by filling out the application form on this page. After submission, the admissions team will contact you and guide you through the next steps."
+  },
+  {
+   "q": "Are the Hotel Management programs offered by a recognised university?",
+   "a": "Yes. Graphic Era (Deemed to be University) is UGC approved and NAAC A+ accredited. Its programs are offered under a recognised university framework."
+  },
+  {
+   "q": "Are scholarships available for Hotel Management students?",
+   "a": "Yes. Merit-based scholarships and category-specific scholarships may be available for eligible students as per university guidelines."
+  },
+  {
+   "q": "Can students from outside Uttarakhand apply for Hotel Management admission?",
+   "a": "Yes. Students from across India can apply for Hotel Management admission at Graphic Era. Hostel facilities are available for outstation students."
+  },
+  {
+   "q": "When will Hotel Management admissions for 2027–28 start?",
+   "a": "Hotel Management admissions for 2027–28 are currently open. Early applications are helpful for timely counselling, documentation, and seat allocation."
+  }
+ ],
+ "international": [
+  {
+   "q": "What programs are offered at Graphic Era (Deemed to be University)?",
+   "a": "Graphic Era (Deemed to be University) offers undergraduate, postgraduate, Ph.D., and certificate programs in Engineering, Management, Computer Applications, Design, Law, Commerce, Hospitality, Life Sciences, Paramedical Sciences, Humanities, and other disciplines."
+  },
+  {
+   "q": "How can I apply for admission?",
+   "a": "You can apply online through the official admission portal or visit the university admission office for offline admission assistance."
+  },
+  {
+   "q": "What documents are required for admission?",
+   "a": "Applicants are generally required to submit academic mark sheets, transfer and migration certificates (where applicable), passport-size photographs, a government-issued ID, and entrance examination scorecards if required for the selected program."
+  },
+  {
+   "q": "Is hostel accommodation available?",
+   "a": "Yes. Graphic Era provides hostel accommodation with multiple room options for boys and girls. Hostel fee details are available on the university's official website."
+  },
+  {
+   "q": "Does Graphic Era offer scholarships?",
+   "a": "Yes. The university offers merit-based scholarships along with other scholarship schemes as per the eligibility criteria published on the official admissions website."
+  },
+  {
+   "q": "Does Graphic Era provide campus placement opportunities?",
+   "a": "Yes. Graphic Era has a dedicated placement cell that conducts campus placement drives with leading recruiters across various industries."
+  }
+ ],
+ "law": [
+  {
+   "q": "What law programs does Graphic Era offer for law admission 2027–28?",
+   "a": "The School of Law at Graphic Era (Deemed to be University), approved by the Bar Council of India, offers four programs for law admission 2027–28: the integrated BA LL.B. (Hons.) and BBA LL.B. (Hons.), the three-year LL.B. (Hons.) law degree, and the LLM (Master of Laws). Together they cover the full path from a course in LLB to a master's in law."
+  },
+  {
+   "q": "What is the full form of LLB, and what are the LLB course details?",
+   "a": "LLB stands for Legum Baccalaureus, or Bachelor of Laws. The LL.B. (Hons.) is a three-year law degree for graduates, while the BA LL.B. (Hons.) and BBA LL.B. (Hons.) are five-year integrated LLB honours degrees open to students after 10+2. All three are LLB Hons law degrees recognised by the Bar Council of India."
+  },
+  {
+   "q": "How do I apply for BA LLB Hons, BBA LLB Hons or LLB Hons admission 2027–28?",
+   "a": "For BA LLB Hons admission 2027–28, BBA LLB Hons admission 2027–28 and LLB Hons admission 2027–28, candidates apply online through the official Graphic Era admissions portal and upload the required documents. The integrated programs are open after 10+2, while the three-year LL.B. (Hons.) requires a bachelor's degree, with seats allotted on merit."
+  },
+  {
+   "q": "What is the LLM (Master of Laws) and what specializations does it offer?",
+   "a": "The LLM is a one-year master's in law degree for LLB graduates seeking advanced legal expertise. Graphic Era's LLM programs offer five specializations: Intellectual Property and Technology Law, International Investment and Commercial Arbitration, Environmental Law and Climate Justice, Construction Law and Practice, and Constitutional Law and Governance, spanning everything from business law to international commercial dispute resolution."
+  },
+  {
+   "q": "What is the eligibility for LLM admission 2027–28, and is it offered through distance education?",
+   "a": "For LLM admission 2027–28, candidates must have passed LLB with a minimum of 50% aggregate from a Bar Council of India approved law college. The LLM at Graphic Era is a full-time, on-campus master's in law; it is not offered through distance education, ensuring close engagement with faculty, seminars and dissertation research."
+  }
+ ],
+ "mba": [
+  {
+   "q": "Which MBA specialisations are offered at Graphic Era (Deemed to be University)?",
+   "a": "Graphic Era offers 15 MBA tracks: MBA, MBA AI & DS, MBA IMPACT, and MBA with specialisation in Marketing, Finance, Human Resource, Business Analytics, Logistics & Supply Chain Management, Banking & Finance, Branding & Advertising, International Business, Digital Marketing, Retail Management, Entrepreneurship and Sports Management."
+  },
+  {
+   "q": "What is the eligibility criteria for MBA admission at GEU?",
+   "a": "To apply for MBA admission at Graphic Era University, candidates must have a Bachelor’s degree in any discipline from a recognised university. Students appearing in their final year are also eligible to apply for MBA admission 2027–28."
+  },
+  {
+   "q": "Is work experience required for MBA admission?",
+   "a": "No, work experience is not mandatory for MBA admission. Both fresh graduates and working professionals can apply for the MBA program at GEU."
+  },
+  {
+   "q": "What is the duration of the MBA program?",
+   "a": "The MBA program duration is 2 years, divided into four semesters, with industry exposure, internships, and practical learning modules."
+  },
+  {
+   "q": "Does Graphic Era (Deemed to be University) provide MBA placements?",
+   "a": "Yes. Graphic Era (Deemed to be University) offers strong MBA placement support through its dedicated placement cell. MBA students get placement opportunities in marketing, finance, HR, analytics, consulting, and management roles."
+  },
+  {
+   "q": "How can I apply for MBA admission at GEU?",
+   "a": "You can apply online for MBA admission by filling out the application form on this page. After submission, the admissions team will contact you for the next steps."
+  },
+  {
+   "q": "Is the MBA degree UGC approved?",
+   "a": "Yes. Graphic Era (Deemed to be University) is UGC approved and NAAC A+ accredited. The MBA degree is fully recognised across India and abroad."
+  },
+  {
+   "q": "Are scholarships available for MBA students?",
+   "a": "Yes. Merit-based scholarships and category-specific scholarships are available for eligible MBA students as per university guidelines."
+  },
+  {
+   "q": "Can students from outside Uttarakhand apply for MBA admission?",
+   "a": "Yes. Students from all over India can apply for MBA admission in Dehradun at Graphic Era University. Hostel facilities are available for outstation students."
+  },
+  {
+   "q": "When will MBA admissions for 2027–28 start?",
+   "a": "MBA admissions for 2027–28 are currently open. The academic session generally begins in July/August. Early applicants get priority in seat allocation."
+  }
+ ],
+ "me": [
+  {
+   "q": "What are the core subjects in Mechanical Engineering?",
+   "a": "Thermodynamics, Fluid Mechanics, Manufacturing Processes, Machine Design, Heat Transfer, CAD/CAM, Automobile Engineering, and Robotics."
+  },
+  {
+   "q": "What are the placement opportunities?",
+   "a": "Automobile companies, manufacturing industries, aerospace, oil and gas, HVAC companies, robotics firms, and core engineering companies recruit our ME graduates."
+  },
+  {
+   "q": "What practical training is provided?",
+   "a": "Workshops on CNC machines, 3D printing, welding, casting, machine shops, CAD/CAM labs, and mandatory industrial training with leading manufacturing companies."
+  },
+  {
+   "q": "Can I specialize in automobile or robotics?",
+   "a": "Yes, we offer electives and specializations in Automobile Engineering, Robotics and Automation, Thermal Engineering, and Manufacturing Technology."
+  }
+ ],
+ "nepal": [
+  {
+   "q": "What programs are offered at Graphic Era (Deemed to be University)?",
+   "a": "Graphic Era (Deemed to be University) offers undergraduate, postgraduate, Ph.D., and certificate programs in Engineering, Management, Computer Applications, Design, Law, Commerce, Hospitality, Life Sciences, Paramedical Sciences, Humanities, and other disciplines."
+  },
+  {
+   "q": "How can I apply for admission?",
+   "a": "You can apply online through the official admission portal or visit the university admission office for offline admission assistance."
+  },
+  {
+   "q": "What documents are required for admission?",
+   "a": "Applicants are generally required to submit academic mark sheets, transfer and migration certificates (where applicable), passport-size photographs, a government-issued ID, and entrance examination scorecards if required for the selected program."
+  },
+  {
+   "q": "Is hostel accommodation available?",
+   "a": "Yes. Graphic Era provides hostel accommodation with multiple room options for boys and girls. Hostel fee details are available on the university's official website."
+  },
+  {
+   "q": "Does Graphic Era offer scholarships?",
+   "a": "Yes. The university offers merit-based scholarships along with other scholarship schemes as per the eligibility criteria published on the official admissions website."
+  },
+  {
+   "q": "Does Graphic Era provide campus placement opportunities?",
+   "a": "Yes. Graphic Era has a dedicated placement cell that conducts campus placement drives with leading recruiters across various industries."
+  }
+ ],
+ "online": [
+  {
+   "q": "Is the online degree from Graphic Era recognised?",
+   "a": "Yes. Graphic Era (Deemed to be University) is approved by UGC to provide online education under the \"Entitled\" category, and the programmes are approved by AICTE and DEB-UGC. The university is UGC recognised and accredited NAAC A+."
+  },
+  {
+   "q": "Which programmes are offered online?",
+   "a": "Five programmes are offered online — BCA, BBA and B.Com (Hons.) at undergraduate level, and MCA and MBA at postgraduate level."
+  },
+  {
+   "q": "How long do the programmes take?",
+   "a": "Undergraduate programmes run for 3 years with a maximum duration of 6 years. Postgraduate programmes run for 2 years with a maximum duration of 5 years."
+  },
+  {
+   "q": "Can I study online while working or pursuing another degree?",
+   "a": "Yes. The programme is designed for students who cannot attend full-time regular classes, and you can earn an additional degree alongside a full-time course."
+  },
+  {
+   "q": "How are classes delivered?",
+   "a": "Classes are delivered through live online sessions, recorded video lectures and content on the Learning Management System, guest lectures by industry experts, and a four-quadrant learning approach, alongside virtual counselling sessions."
+  },
+  {
+   "q": "How are examinations conducted?",
+   "a": "Term End Examinations are conducted by the university in online mode as per the academic calendar. Assessment is 70% Term End Examination and 30% Continuous Assessment, on a ten-point grading system."
+  },
+  {
+   "q": "What documents do I need to apply?",
+   "a": "You need your 10th certificate, qualifying marksheets, character certificate, migration certificate, Aadhaar card, a government ID proof, residence proof, ABC ID and a passport-sized photograph."
+  },
+  {
+   "q": "Do I need an ABC ID and DEB ID?",
+   "a": "Yes. All Indian nationals must submit their ABC ID (via abc.gov.in or DigiLocker) and DEB ID (via deb.ugc.ac.in) after registration."
+  },
+  {
+   "q": "When do admissions close?",
+   "a": "Admissions for the 2027–28 session are currently open. All admissions are provisional and are confirmed on payment of full fees and submission of required documents within the stipulated time."
+  }
+ ],
+ "science": [
+  {
+   "q": "What science and arts programs are open for admission 2027–28 at Graphic Era?",
+   "a": "Graphic Era (Deemed to be University) offers a wide range of programs for science courses admission 2027–28 and arts admission 2027–28. These include three-year B.Sc and B.Sc (Hons.) degrees such as B.Sc Biotechnology, B.Sc Microbiology, B.Sc Food Technology, B.Sc Forensic Science, B.Sc Nutrition and Dietetics and B.Sc Geology, two-year M.Sc programs like M.Sc Chemistry, M.Sc Environmental Science, M.Sc Bioinformatics and M.Sc Applied Geology, and B.A. and M.A. programs in Economics, English, Political Science, Sociology and Psychology."
+  },
+  {
+   "q": "What is the eligibility for B.Sc and B.A. admission?",
+   "a": "B.Sc eligibility requires candidates to have passed the 10+2 examination from a recognised board, with a science background where required (for example, PCB or PCM for programs like B.Sc Biotechnology admission and B.Sc Microbiology). B.A. and B.A. (Hons.) admission is open to students who have passed 10+2 in any stream. Admission is generally based on merit in the qualifying examination."
+  },
+  {
+   "q": "What is the eligibility for M.Sc and M.A. admission?",
+   "a": "M.Sc eligibility requires a relevant bachelor's degree from a recognised university, so M.Sc Biotechnology admission and M.Sc Microbiology expect a related science graduation, while M.A. programs such as M.A. Economics or M.A. English expect a relevant subject at degree level. For full M.Sc course details and subject requirements, candidates can check the official program pages."
+  },
+  {
+   "q": "What is the difference between a B.Sc and a B.Sc (Hons.) program?",
+   "a": "Both are three-year undergraduate degrees, but the B.Sc (Hons.) track offers greater depth, advanced electives and a stronger research component, usually including a research project. The Hons. option suits students aiming at specialised roles, research careers or postgraduate study, while the standard B.Sc gives a broad, career-ready foundation."
+  },
+  {
+   "q": "How do I apply, and what are the course fees for B.Sc, M.Sc, B.A. and M.A. programs?",
+   "a": "For science courses admission 2027–28, candidates apply online through the official Graphic Era admissions portal by completing the application form and uploading the required documents, with seats allotted on merit. Program-wise B.Sc course details, M.Sc fees and other fee structures are published on the official Graphic Era fee page, which is the most reliable source for current charges."
+  },
+  {
+   "q": "What are the career options and scope after these programs?",
+   "a": "Career scope depends on the field. Science graduates move into research labs, healthcare, pharma, food and biotech industries, environmental consulting, forensics and geological surveys, while M.Sc graduates take up specialised research and R&D roles. Arts and social science graduates pursue careers in civil services, policy, media, education, counselling, research and the development sector, with many programs also leading to postgraduate and doctoral study."
+  }
+ ]
+}
