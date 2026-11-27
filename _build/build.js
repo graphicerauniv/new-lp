@@ -10,7 +10,7 @@
  *   _build/v2/content.json   per page copy: hero, overview, highlights, careers
  *   _build/v2/faqs.json      per page FAQs
  *   _build/v2/stories.json   course placement cards (MBA / MCA / B.Tech)
- *   _build/v2/visit.html     the visit page; shared sections are cut from it unchanged
+ *   _build/v2/visit.html     source for shared sections and campus photography
  *   _build/v2/visit-style.css + lp-additions.css  ->  assets/v2/css/style.css
  *   assets/etc/courses.json  programme list
  *
@@ -61,6 +61,7 @@ const HERO_PRELOADS = abs([...VISIT.matchAll(/<link rel="preload" as="image"[^>]
 const HERO_MEDIA = abs(cut(VISIT, '<picture class="hero__media">', '</picture>'));
 const TAPES = abs(cut(VISIT, '<div class="tapes">', '\n  <!-- ', { include: false })).trimEnd();
 const ABOUT = abs(section('sec about'));
+const ABOUT_PHOTOS = cut(ABOUT, '<div class="fan"', '</div>');
 const ACCR = abs(VISIT.match(/<ul class="accr"[\s\S]*?<\/ul>/)[0]);
 const WHY = abs(section('sec why'));
 const ALL_PROGRAMMES = abs(VISIT.slice(VISIT.indexOf('<div class="xp">'), VISIT.indexOf('\n', VISIT.indexOf('<div class="xp">'))));
@@ -286,33 +287,62 @@ function overview(d) {
   const durs = durations(d.courses);
   const kf = o.kf || [[String(d.courses.length), 'Programmes'], [levels.join(' · ') || 'UG · PG', 'Levels'], [durs.length === 1 ? durs[0] : `${durs.length} durations`, 'Duration'], ['A+', 'NAAC grade']];
   return `<section class="sec ovw" id="overview" aria-labelledby="ovw-title">
-    <div class="wrap ovw__grid">
-      <div class="ovw__side" data-reveal>
+    <div class="wrap about__grid">
+      <div data-reveal>
         <p class="eyebrow">${esc(o.eyebrow)}</p>
         <h2 class="h2" id="ovw-title">${o.h2}</h2>
         <p class="lede">${esc(o.lede)}</p>
         <ul class="kf" aria-label="Programme facts">${kf.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join('')}</ul>
-        ${o.careers ? `<div class="careers"><p>Career paths</p><ul>${o.careers.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
       </div>
-      <ol class="gains" aria-label="Programme highlights">
-        ${o.gains.map(([t, x]) => `<li class="gain" data-reveal><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join('\n        ')}
-      </ol>
+      ${ABOUT_PHOTOS}
     </div>
     <div class="wrap">
+      <details class="qa qas ovw__details">
+        <summary>Programme highlights${o.careers ? ' and career paths' : ''}<span class="qa__i" aria-hidden="true">+</span></summary>
+        <ol class="gains" aria-label="Programme highlights">
+          ${o.gains.map(([t, x]) => `<li class="gain"><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join('\n          ')}
+        </ol>${o.careers ? `
+        <div class="careers"><p>Career paths</p><ul>${o.careers.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
+      </details>
       ${ACCR}
     </div>
   </section>`;
 }
 
 /* ---------- 02 programmes ---------- */
+function labPhoto(name, alt, caption) {
+  const base = `/lp/assets/v2/img/academics/${name}`;
+  return { src: `${base}-900.webp`, srcset: `${base}-480.webp 480w, ${base}-900.webp 900w`, w: 900, h: 600, alt, caption };
+}
+
+const CAMPUS_PHOTO = {
+  src: '/lp/assets/img/infrastructure.webp', w: 1000, h: 562,
+  alt: 'Aerial view of the Graphic Era campus in Dehradun', caption: 'Campus, Dehradun'
+};
 const LABS = {
-  tech: [['/lp/assets/v2/img/academics/ai-high-performance-computing-lab-900.webp', 900, 900, 'Students in the AI and High Performance Computing lab', 'AI &amp; High Performance Computing lab'], ['/lp/assets/img/advanced-lab.webp', 800, 800, 'Open-plan advanced computing lab with Mac workstations', 'Advanced lab'], ['/lp/assets/img/main/life-facilities.webp', 447, 380, 'Student working in a computer lab', 'Computing lab']],
-  business: [['/lp/assets/img/top-placements.webp', 800, 533, 'Students in university blazers studying together on campus steps', 'Learn together'], ['/lp/assets/img/expert-teachers.webp', 497, 414, 'Faculty member guiding students through a planning exercise', 'Learn from experts'], ['/lp/assets/img/infrastructure.webp', 1000, 562, 'Aerial view of the Graphic Era campus in Dehradun', 'Campus, Dehradun']],
-  intl: [['/lp/assets/img/international-students.webp', 800, 800, 'International students on the campus lawn', 'International students'], ['/lp/assets/img/main/life-student-development.webp', 447, 380, 'Students walking and talking on campus', 'Campus life'], ['/lp/assets/img/infrastructure.webp', 1000, 562, 'Aerial view of the Graphic Era campus in Dehradun', 'Campus, Dehradun']]
+  tech: [
+    labPhoto('ai-lab-students', 'Students in the AI and High Performance Computing lab', 'AI & High Performance Computing lab'),
+    { src: '/lp/assets/img/advanced-lab.webp', w: 800, h: 800, alt: 'Open-plan advanced computing lab with Mac workstations', caption: 'Advanced lab' },
+    labPhoto('computing-lab-student', 'A student working at a computer in the lab', 'Computing lab')
+  ],
+  business: [
+    labPhoto('campus-study-group', 'Students in university blazers reading together on campus', 'Learn together'),
+    { src: '/lp/assets/img/expert-teachers.webp', w: 497, h: 414, alt: 'Faculty member guiding students through a planning exercise', caption: 'Learn from experts' },
+    CAMPUS_PHOTO
+  ],
+  intl: [
+    labPhoto('international-affairs-students', 'Students outside the Office of International Affairs', 'International students'),
+    labPhoto('campus-cafe', 'Students spending time together in the campus café', 'Campus life'),
+    CAMPUS_PHOTO
+  ]
 };
 function labs(d) {
   const set = TECH.includes(d.slug) ? LABS.tech : INTL.includes(d.slug) ? LABS.intl : LABS.business;
-  return `<div class="labs" data-reveal>${set.map(([src, w, h, alt, cap], i) => `<figure class="lab lab--${i + 1}"><img src="${src}" sizes="(max-width: 860px) 80vw, 360px" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"><figcaption><span class="mono">0${i + 1}</span>${cap}</figcaption></figure>`).join('')}</div>`;
+  return `<div class="labs" data-reveal>${set.map(({ src, srcset, w, h, alt, caption }, i) => `
+    <figure class="lab lab--${i + 1}">
+      <img src="${src}"${srcset ? ` srcset="${srcset}" sizes="(max-width: 860px) 80vw, 360px"` : ''} width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async">
+      <figcaption><span class="mono">0${i + 1}</span>${esc(caption)}</figcaption>
+    </figure>`).join('')}</div>`;
 }
 
 function initials(dept) {
