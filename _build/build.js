@@ -160,12 +160,16 @@ function formEduleap(d) {
         </div>`;
 }
 
+/* NoPaperForms widget in the visit-page card (header band + iframe). The card grows with the form:
+   its height is the header plus f.height (phones) / f.heightWide (desktop), set on the slot in hero(). */
 function formNpf(d) {
   const f = d.p.form;
-  return `${slotHead(d)}
-        <div class="slot__body">
-          <div class="npf_wgts npf-slot" data-height="${esc(f.height)}" data-w="${esc(f.key)}" style="--npf-h:${esc(f.height)}"></div>
-        </div>`;
+  return `<div class="hero__form-head">
+          <h2 class="hero__form-title">Start your enquiry <span class="hero__form-badge">${esc(SESSION)}</span></h2>
+          <p class="hero__form-subtitle">An admissions counsellor will call you back.</p>
+        </div>
+        <!-- NoPaperForms enquiry widget. Form height: "height" / "heightWide" in _build/pages.json -->
+        <div class="npf_wgts" data-height="${esc(f.height)}" data-w="${esc(f.key)}"></div>`;
 }
 
 function formOtp(d) {
@@ -226,8 +230,18 @@ function formScripts(d) {
 <script src="https://staff-crm.vsilabs.co/widget/v1/eduleap-widget.js" async defer></script>`;
   }
   if (f.type === 'npf') {
-    // NoPaperForms widget: started on first interaction (or 2.5 s after load) so it never blocks rendering
-    return `<script>(function(){var d=0;function l(){if(d)return;d=1;var s=document.createElement('script');s.async=true;s.src='https://widgets.in4.nopaperforms.com/emwgts.js';document.body.appendChild(s)}['pointerdown','pointermove','touchstart','keydown','scroll','focusin'].forEach(function(e){addEventListener(e,l,{once:true,passive:true})});addEventListener('load',function(){setTimeout(l,2500)})})();</script>`;
+    // NoPaperForms widget, loaded async as on the visit page. NPF serves only whitelisted domains, so on
+    // file:// / localhost / LAN IPs the card shows blank at its real size instead of NPF's "403" page.
+    return `<script>
+  if (/^(localhost|127\\.|192\\.168\\.|10\\.|$)/.test(location.hostname)) {
+    document.querySelectorAll('.npf_wgts').forEach(function (w) { w.classList.add('is-preview'); });
+  }
+  var s = document.createElement('script');
+  s.type = 'text/javascript';
+  s.async = true;
+  s.src = 'https://7j9ve77513.in4.widgets.nopaperforms.com/vemwgts.js';
+  document.body.appendChild(s);
+</script>`;
   }
   const deptInit = f.dept
     ? `\n<script>document.addEventListener('DOMContentLoaded',function(){var n=0;(function w(){if(typeof populateCourses==='function'&&typeof formState!=='undefined'&&formState.coursesData){populateCourses(${JSON.stringify(f.dept)})}else if(n++<100){setTimeout(w,100)}})()});</script>`
@@ -237,16 +251,21 @@ function formScripts(d) {
 
 /* Which lead forms are rendered. Pages whose form type is not listed get no form yet (the right side of
    the hero stays empty) until their EduLeap widget code is added to pages.json as type "eduleap".
-   To bring back the old forms temporarily: add 'npf' and/or 'otp' here and rebuild. */
+   To bring back the old forms temporarily: add 'npf' and/or 'otp' here and rebuild.
+   A single page can switch its form on with "live": true in its pages.json form entry (MBA: NPF widget). */
 const RENDER_FORMS = ['eduleap'];
-const hasForm = (d) => RENDER_FORMS.includes(d.p.form.type);
+const hasForm = (d) => RENDER_FORMS.includes(d.p.form.type) || d.p.form.live === true;
 
 function hero(d) {
   const c = d.c;
   const stats = c.stats || DEFAULT_STATS;
   const form = !hasForm(d) ? '' : d.p.form.type === 'eduleap' ? formEduleap(d) : d.p.form.type === 'otp' ? formOtp(d) : formNpf(d);
+  const f = d.p.form;
+  const isNpf = f.type === 'npf';
+  const slotClass = isNpf ? 'hero__slot hero__slot--npf' : 'hero__slot';
+  const slotStyle = isNpf ? ` style="--npf-h:${esc(f.height)}${f.heightWide ? `;--npf-h-wide:${esc(f.heightWide)}` : ''}"` : '';
   const slot = form
-    ? `<div class="hero__slot" id="apply" aria-label="${esc(d.name)} admissions enquiry form">
+    ? `<div class="${slotClass}"${slotStyle} id="apply" aria-label="${esc(d.name)} admissions enquiry form">
         ${form}
       </div>`
     : `<div id="apply"><!-- enquiry form goes here once its widget code is provided --></div>`;

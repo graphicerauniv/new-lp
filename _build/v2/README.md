@@ -9,7 +9,7 @@ node _build/build.js --all        # build every page in pages.json (gehu is skip
 node _build/build-reg2.js gehu    # old "reg (2)" builder, kept for the GEHU page only
 ```
 
-Status: **MBA is built in the new design.** Other pages still have the reg (2) output until
+Status: **MBA is built in the new design (NoPaperForms form).** Other pages still have the reg (2) output until
 they are rebuilt with `node _build/build.js <slug>` (check each one before going live).
 
 ## Where things live
@@ -27,12 +27,17 @@ they are rebuilt with `node _build/build.js <slug>` (check each one before going
 
 ## Lead forms (right side of the hero, `#apply`)
 
-- `eduleap` (MBA): EduLeap CRM widget, themed by `assets/v2/js/enquiry-theme.js` (badge and
-  fact chips per page via `data-geu-badge` / `data-geu-facts`). After a successful submit
+- `npf` (MBA, `"live": true`): NoPaperForms widget (`7j9ve77513.in4.widgets.nopaperforms.com/vemwgts.js`)
+  in the visit-page card (navy header with ridge edge and session badge, white body). The card is
+  header + iframe, so it grows with the form. The iframe is cross-origin and never reports its own
+  height, so set the form's content height per page: `height` (phones) and `heightWide` (desktop
+  column). MBA: 540px / 500px (form content ends at about 494px). If the live form shows its own
+  scrollbar, raise the value; if there is white space under Submit, lower it. Locally the widget is
+  blank (NPF serves whitelisted domains only).
+  The previous EduLeap widget settings for MBA are kept in `pages.json` as `eduleapBefore`.
+- `eduleap`: EduLeap CRM widget, themed by `assets/v2/js/enquiry-theme.js`. After a successful submit
   (`eduleap:lead_submitted` event) the visitor is sent to `/lp/<slug>/thankyou.html` with the
   original query string, so the Google Ads / Meta conversion tags on the thank-you page still fire.
-  The old NPF key is kept in `pages.json` as `npfKeyBefore` for rollback.
-- `npf`: NoPaperForms widget (loaded on first interaction or 2.5 s after load).
 - `otp`: the existing OTP form (`assets/js/form.js`, `otp-handler.js`); ids and names unchanged.
 
 ## Facts used (re-check before going live)

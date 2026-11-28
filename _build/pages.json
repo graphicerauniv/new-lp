@@ -919,9 +919,12 @@
    "Managements"
   ],
   "form": {
-   "type": "eduleap",
-   "npfKeyBefore": "cfeba00db1c68a1bcb17f6659bbe6a71",
-   "attrs": {
+   "type": "npf",
+   "live": true,
+   "key": "cfeba00db1c68a1bcb17f6659bbe6a71",
+   "height": "540px",
+   "heightWide": "500px",
+   "eduleapBefore": {
     "data-widget-key": "mba-landing-page",
     "data-tenant": "graphic-era",
     "data-api-url": "https://staff-crm.vsilabs.co/api/leads/ingest/widget",
