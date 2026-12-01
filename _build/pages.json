@@ -1,12 +1,13 @@
 {
- "admissions2026": {
-  "slug": "admissions2026",
+ "admissions2027": {
+  "slug": "admissions2027",
   "label": "",
   "depts": [],
   "form": {
    "type": "npf",
-   "key": "9dcbddc3b788d64381b2ef18628d2f39",
-   "height": "570px"
+   "live": true,
+   "key": "92ea1d626be649723be7a933c066ddf8",
+   "height": "610px"
   },
   "track": {
    "scripts": [

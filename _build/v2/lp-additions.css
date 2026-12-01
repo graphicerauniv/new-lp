@@ -138,6 +138,23 @@
 .ty__steps b{display:block;color:#fff;font-family:var(--display);font-size:17px;margin-bottom:2px}
 .ty .hero__ctas{justify-content:center}
 
+/* NPF thank-you inside the form iframe (same as the visit page): only a compact card is shown while the
+   head script moves the whole tab to the full thank-you page. */
+.ty-mini{display:none}
+.ty-framed body>*{display:none!important}
+.ty-framed body>.ty-mini{display:grid!important;min-height:100vh;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#fff}
+.ty-mini__t{margin-top:8px;font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.ty-mini__p{font-size:14.5px;color:var(--muted)}
+.ty__seal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold-2),var(--gold));color:var(--ink);box-shadow:0 0 0 8px rgba(245,183,0,.16),0 22px 44px -14px rgba(245,183,0,.65)}
+.ty__seal svg{width:34px;height:34px}
+.ty__seal path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .ty__seal{animation:tyPop .6s cubic-bezier(.2,.9,.3,1.3) both}
+  .ty__seal path{stroke-dashoffset:24;animation:tyDraw .5s .4s ease-out forwards}
+  @keyframes tyPop{from{transform:scale(.5);opacity:0}}
+  @keyframes tyDraw{to{stroke-dashoffset:0}}
+}
+
 @media (min-width:560px) and (max-width:860px), (min-width:1100px){
   .kf{grid-template-columns:repeat(4,minmax(0,1fr))}
 }

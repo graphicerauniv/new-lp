@@ -1,0 +1,3 @@
+# This page moved to /lp/admissions2027/ (December 2026).
+# Permanent redirect for every file in this folder; the query string (UTM parameters) is kept.
+RedirectMatch 301 ^(.*)/admissions2026/(.*)$ $1/admissions2027/$2

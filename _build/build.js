@@ -76,20 +76,37 @@ const FOOTER = abs(cut(VISIT, '<footer class="ftr">', '</footer>')).replace(/hre
 
 /* ---------- tracking (GTM, gtag, Meta Pixel, NPF tracker) ---------- */
 /* On landing pages the tags start on first interaction (or 7 s after load) to keep them out of
-   the critical path; on thank-you pages they load normally so conversions always fire. */
+   the critical path; on thank-you pages they load normally so conversions always fire.
+   NPF thank-you pages use mode 'top': the page is first opened inside the form iframe, so the tags run
+   only in the top-level tab (once per submission, never twice). */
 const LAZY_LOADER = `<script>(function(){var d=0;function r(){if(d)return;d=1;Array.prototype.forEach.call(document.querySelectorAll('script[type="text/lazyjs"]'),function(o){var s=document.createElement('script');if(o.getAttribute('data-src')){s.src=o.getAttribute('data-src');s.async=true}else{s.text=o.text}o.parentNode.replaceChild(s,o)})}['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(function(e){addEventListener(e,r,{once:true,passive:true})});addEventListener('load',function(){setTimeout(r,7000)})})();</script>`;
-function trackingTags(track, lazy) {
+const TOP_LOADER = `<script>if(window.top===window.self){Array.prototype.forEach.call(document.querySelectorAll('script[type="text/topjs"]'),function(o){var s=document.createElement('script');if(o.getAttribute('data-src')){s.src=o.getAttribute('data-src');s.async=true}else{s.text=o.text}o.parentNode.replaceChild(s,o)})}</script>`;
+function trackingTags(track, mode) {
+  // mode: true = lazy (landing pages) · false = load now · 'top' = load now, top-level tab only
   if (!track || !track.scripts || !track.scripts.length) return '';
+  const type = mode === 'top' ? 'text/topjs' : mode ? 'text/lazyjs' : '';
   return track.scripts.map((s) => s.src
-    ? (lazy ? `<script type="text/lazyjs" data-src="${esc(s.src)}"></script>` : `<script async src="${esc(s.src)}"></script>`)
-    : `<script${lazy ? ' type="text/lazyjs"' : ''}>\n${s.code}\n</script>`).join('\n') + (lazy ? '\n' + LAZY_LOADER : '');
+    ? (type ? `<script type="${type}" data-src="${esc(s.src)}"></script>` : `<script async src="${esc(s.src)}"></script>`)
+    : `<script${type ? ` type="${type}"` : ''}>\n${s.code}\n</script>`).join('\n') + (mode === 'top' ? '\n' + TOP_LOADER : mode ? '\n' + LAZY_LOADER : '');
 }
+
+/* NoPaperForms opens its redirect URL (thankyou.html) inside the form iframe. There the page shows only a
+   compact "Enquiry received" card and moves the whole tab to the full thank-you page. Needs the redirect URL
+   in the NPF admin to be on the same origin as the landing page; if the browser blocks it, the card keeps a
+   "Continue" link. */
+const FRAME_BREAKOUT = `<script>
+  (function () {
+    if (window.top === window.self) return;
+    document.documentElement.classList.add('ty-framed');
+    try { window.top.location.href = window.location.href; } catch (e) { /* blocked: compact card + Continue link stay */ }
+  })();
+</script>`;
 
 /* ---------- page data ---------- */
 const LEVEL_GROUP = (lv) => (lv === 'UG' ? 'ug' : lv === 'PG' ? 'pg' : 'dip');
 const LEVEL_ORDER = { ug: 0, pg: 1, dip: 2 };
 const TECH = ['cse', 'ece', 'ee', 'me', 'civil', 'aerospace', 'biotech', 'engineering', 'computer-application'];
-const INTL = ['international', 'nepal', 'admissions2026'];
+const INTL = ['international', 'nepal', 'admissions2027'];
 
 function pageData(p) {
   const c = CONTENT[p.slug] || {};
@@ -265,7 +282,7 @@ function hero(d) {
   const slotClass = isNpf ? 'hero__slot hero__slot--npf' : 'hero__slot';
   const slotStyle = isNpf ? ` style="--npf-h:${esc(f.height)}${f.heightWide ? `;--npf-h-wide:${esc(f.heightWide)}` : ''}"` : '';
   const slot = form
-    ? `<div class="${slotClass}"${slotStyle} id="apply" aria-label="${esc(d.name)} admissions enquiry form">
+    ? `<div class="${slotClass}"${slotStyle} id="apply" aria-label="${esc(d.name ? `${d.name} admissions` : 'Admissions')} enquiry form">
         ${form}
       </div>`
     : `<div id="apply"><!-- enquiry form goes here once its widget code is provided --></div>`;
@@ -617,12 +634,22 @@ ${formScripts(d)}
 
 function buildThankyou(d) {
   const title = `Thank you | ${titleFor(d)}`;
+  const npf = d.p.form.type === 'npf' && hasForm(d);
+  const extra = npf ? `${FRAME_BREAKOUT}\n${trackingTags(d.p.thankyou, 'top')}` : trackingTags(d.p.thankyou, false);
+  const mini = npf ? `
+<!-- Compact view, shown only while this page is inside the NoPaperForms iframe -->
+<div class="ty-mini" role="status">
+  <span class="ty__seal ty__seal--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" pathLength="24"/></svg></span>
+  <p class="ty-mini__t">Enquiry received</p>
+  <p class="ty-mini__p">An admissions counsellor will call you shortly.</p>
+  <a class="btn btn--gold btn--sm" href="/lp/${d.slug}/thankyou.html" target="_top">Continue${ICON('i-arrow')}</a>
+</div>` : '';
   return `<!doctype html>
 <html lang="en">
-${head(d, { title, desc: 'Your enquiry has been received.', url: `${SITE}/lp/${d.slug}/thankyou.html`, noindex: true, extra: trackingTags(d.p.thankyou, false) })}
+${head(d, { title, desc: 'Your enquiry has been received.', url: `${SITE}/lp/${d.slug}/thankyou.html`, noindex: true, extra })}
 <body>
 ${(d.p.thankyou && d.p.thankyou.noscript) || ''}
-${SPRITE}
+${SPRITE}${mini}
 ${header(d, './')}
 
 <main id="main">
