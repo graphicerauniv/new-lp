@@ -862,8 +862,10 @@
   ],
   "form": {
    "type": "npf",
+   "live": true,
    "key": "d790ca2b3422ebe14c4e2fdb04238c65",
-   "height": "590px"
+   "height": "540px",
+   "heightWide": "500px"
   },
   "track": {
    "scripts": [

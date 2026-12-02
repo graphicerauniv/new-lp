@@ -269,7 +269,7 @@ function formScripts(d) {
 /* Which lead forms are rendered. Pages whose form type is not listed get no form yet (the right side of
    the hero stays empty) until their EduLeap widget code is added to pages.json as type "eduleap".
    To bring back the old forms temporarily: add 'npf' and/or 'otp' here and rebuild.
-   A single page can switch its form on with "live": true in its pages.json form entry (MBA: NPF widget). */
+   A single page can switch its form on with "live": true in its pages.json form entry (MBA, Law, admissions2027: NPF widget). */
 const RENDER_FORMS = ['eduleap'];
 const hasForm = (d) => RENDER_FORMS.includes(d.p.form.type) || d.p.form.live === true;
 
