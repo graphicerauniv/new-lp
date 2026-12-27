@@ -169,9 +169,9 @@ function formEduleap(d) {
   const f = d.p.form;
   const attrs = Object.entries(f.attrs).map(([k, v]) => `\n             ${k}="${esc(v)}"`).join('');
   const facts = (d.c.facts || DEFAULT_FACTS).join('|');
-  return `<!-- EduLeap CRM Lead Capture Widget: ${esc(f.attrs['data-widget-key'])} (themed by /lp/assets/v2/js/enquiry-theme.js) -->
+  return `<!-- LeadSpan Lead Capture Widget: ${esc(f.attrs['data-widget-key'])} (themed by /lp/assets/v2/js/enquiry-theme.js) -->
         <div data-eduleap-widget="true"${attrs}
-             data-geu-badge="${esc(`${d.name} · ${SESSION}`)}"
+             data-geu-badge="${esc(d.name ? `${d.name} · ${SESSION}` : `Admissions ${SESSION}`)}"
              data-geu-facts="${esc(facts)}"
              data-thankyou="/lp/${d.slug}/thankyou.html">
         </div>`;
@@ -243,8 +243,10 @@ function formScripts(d) {
   const f = d.p.form;
   if (!hasForm(d)) return '';
   if (f.type === 'eduleap') {
+    // LeadSpan (formerly staff-crm.vsilabs.co, same script). The widget's own data-redirect-url drops the
+    // query string; enquiry-theme.js redirects first (1.5 s vs 2 s) to data-thankyou with UTMs/gclid kept.
     return `<script src="/lp/assets/v2/js/enquiry-theme.js?v=${THEME_V}" defer></script>
-<script src="https://staff-crm.vsilabs.co/widget/v1/eduleap-widget.js" async defer></script>`;
+<script src="${esc(f.src || 'https://leadspan.io/widget/v1/eduleap-widget.js')}" async defer></script>`;
   }
   if (f.type === 'npf') {
     // NoPaperForms widget, loaded async as on the visit page. NPF serves only whitelisted domains, so on
@@ -269,7 +271,9 @@ function formScripts(d) {
 /* Which lead forms are rendered. Pages whose form type is not listed get no form yet (the right side of
    the hero stays empty) until their EduLeap widget code is added to pages.json as type "eduleap".
    To bring back the old forms temporarily: add 'npf' and/or 'otp' here and rebuild.
-   A single page can switch its form on with "live": true in its pages.json form entry (MBA, Law, admissions2027: NPF widget). */
+   A single page can switch its form on with "live": true in its pages.json form entry.
+   LeadSpan widget (type "eduleap"): mba, law, engineering, admissions2027. Their previous NoPaperForms
+   settings are kept as "npfBefore" in pages.json. */
 const RENDER_FORMS = ['eduleap'];
 const hasForm = (d) => RENDER_FORMS.includes(d.p.form.type) || d.p.form.live === true;
 

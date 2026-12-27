@@ -9,8 +9,9 @@ node _build/build.js --all        # build every page in pages.json (gehu is skip
 node _build/build-reg2.js gehu    # old "reg (2)" builder, kept for the GEHU page only
 ```
 
-Status: **MBA is built in the new design (NoPaperForms form).** Other pages still have the reg (2) output until
-they are rebuilt with `node _build/build.js <slug>` (check each one before going live).
+Status: **mba, law, engineering and admissions2027 are built in the new design with the LeadSpan form.**
+Other pages have no form yet until their widget code is added; rebuild a page with `node _build/build.js <slug>`
+(check each one before going live).
 
 ## Where things live
 
@@ -27,7 +28,13 @@ they are rebuilt with `node _build/build.js <slug>` (check each one before going
 
 ## Lead forms (right side of the hero, `#apply`)
 
-- `npf` (MBA, `"live": true`): NoPaperForms widget (`7j9ve77513.in4.widgets.nopaperforms.com/vemwgts.js`)
+- `eduleap` (mba, law, engineering, admissions2027): LeadSpan widget (`leadspan.io/widget/v1/eduleap-widget.js`;
+  same script as the former `staff-crm.vsilabs.co` host). `attrs` in `pages.json` are the widget code's
+  `data-*` attributes, copied verbatim. Their previous NoPaperForms settings are kept as `npfBefore`.
+  Themed by `assets/v2/js/enquiry-theme.js` (details below). The widget's own `data-redirect-url` drops the
+  query string; the theme redirects first, to `/lp/<slug>/thankyou.html` with the query string kept.
+  The same card for the Apply1 site (not in this repo) is in `_build/snippets/apply1-enquiry.html`.
+- `npf` (previously MBA, law, admissions2027): NoPaperForms widget (`7j9ve77513.in4.widgets.nopaperforms.com/vemwgts.js`)
   in the visit-page card (navy header with ridge edge and session badge, white body). The card is
   header + iframe, so it grows with the form. The iframe is cross-origin and never reports its own
   height, so set the form's content height per page: `height` (phones) and `heightWide` (desktop

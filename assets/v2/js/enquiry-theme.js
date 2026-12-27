@@ -55,6 +55,10 @@
     '.el-cascade-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}',
     '.el-field-half{grid-column:span 1}',
     '.el-field-full{grid-column:span 2}',
+    /* narrow cards (phones): email and mobile take the full row so the value stays readable while typing */
+    '@container (max-width:399px){',
+    '  .el-field-half:has([name="email"]),.el-field-half:has([name="phoneNumber"]){grid-column:1/-1}',
+    '}',
 
     /* labels stay for assistive tech; placeholders carry the visible hint */
     '.el-label,.el-sub-label{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
@@ -72,6 +76,18 @@
     '.el-err-msg{margin-top:3px;font-size:11.5px;line-height:1.3;color:#DC2626}',
     '.el-alert{margin-bottom:10px;padding:9px 12px;border-radius:12px;font-size:12.5px}',
     '.el-alert-error{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C}',
+
+    /* consent, scope pill and OTP buttons: GEU blue instead of the widget primary colour
+       (the OTP buttons carry inline styles, hence !important) */
+    '.el-consent-row{gap:10px;padding:2px 0;font-size:12px;line-height:1.45;color:#55617B}',
+    '.el-consent-row strong{font-weight:600;color:#0B1530}',
+    '.el-consent-checkbox{width:16px;height:16px;margin-top:1px;accent-color:#1D4ED8}',
+    '.el-consent-checkbox:focus-visible{outline:3px solid rgba(29,78,216,.35);outline-offset:2px}',
+    '.el-scope-pill{padding:10px 14px;border-radius:12px;background:#EEF3FF;border:1.5px solid #D6E0FA;font-size:13px;color:#0B1530}',
+    '.el-scope-pill svg{color:#1D4ED8}',
+    '#sendEmailOtpBtn,#sendPhoneOtpBtn{border:1.5px solid #1D4ED8!important;border-radius:999px!important;color:#1D4ED8!important;background:#fff!important;font-weight:600!important}',
+    '#verifyEmailOtpBtn,#verifyPhoneOtpBtn{border:0!important;border-radius:999px!important;background:#1D4ED8!important;color:#fff!important}',
+    '#emailOtpInput,#phoneOtpInput{height:38px;line-height:38px}',
 
     /* field icons once the card is wide enough to keep placeholders readable */
     '@container (min-width:400px){',

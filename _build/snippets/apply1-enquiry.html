@@ -1,0 +1,60 @@
+<!--
+  Apply1 (https://apply1.geu.ac.in/) — right-hand enquiry card with the LeadSpan "enquiry-form" widget,
+  in the same design as the /lp/ landing pages (law, mba, engineering, admissions2027).
+
+  The Apply1 site is not in this repo. To install, in Apply1's index.html:
+
+  1. Replace the whole <div class="hero__slot" id="apply" ...> ... </div> block (it currently holds the
+     .hero__form-head header, the "mbs2026" staff-crm.vsilabs.co widget and its two <script> tags)
+     with STEP 1 below.
+  2. Copy assets/v2/js/enquiry-theme.js from this repo over Apply1's assets/js/enquiry-theme.js
+     (Apply1 has an older v1 theme there). The ?v=2 in STEP 1 makes browsers fetch the new file.
+  3. Add the STEP 3 <style> block inside <head>, after assets/css/style.css.
+
+  What the theme does (presentation only; field names, validation, the payload and UTM capture stay
+  with the vendor script): navy header band with badge and fact chips, two fields per row (email and
+  mobile take the full row on phones), GEU blue submit button. After a successful lead it sends the
+  visitor to data-thankyou with the page's query string (UTMs, gclid) kept. The vendor's own
+  data-redirect-url fires 0.5 s later and drops the query string, so it only matters if the theme
+  script fails to load.
+-->
+
+<!-- ===================== STEP 1: the card (replaces the current #apply block) ===================== -->
+      <div class="hero__slot" id="apply" aria-label="Admissions enquiry form">
+        <!-- LeadSpan Lead Capture Widget: Apply1 (themed by assets/js/enquiry-theme.js) -->
+        <div data-eduleap-widget="true"
+             data-widget-key="enquiry-form"
+             data-tenant="graphic-era"
+             data-api-url="https://leadspan.io/api/leads/ingest/widget"
+             data-campus="main-campus"
+             data-theme="light"
+             data-primary-color="#6538D8"
+             data-title="Enquire Now"
+             data-subtitle="Take the first step towards your future. Speak with an admissions advisor."
+             data-button-text="Submit Inquiry"
+             data-fields="lastname,interest,city,state"
+             data-scope-level="generic"
+             data-utm-medium="landing-page"
+             data-utm-campaign="admissions-2027"
+             data-redirect-url="https://apply1.geu.ac.in/thank-you.html"
+             data-success-message="Thank you! Your information has been received. Our admissions team will be in touch shortly."
+             data-geu-badge="Admissions 2027–28"
+             data-geu-facts="NAAC A+|NIRF #48|140+ programmes"
+             data-thankyou="/thank-you.html">
+        </div>
+        <script src="assets/js/enquiry-theme.js?v=2" defer></script>
+        <script src="https://leadspan.io/widget/v1/eduleap-widget.js" async defer></script>
+      </div>
+
+<!-- ===================== STEP 3: inside <head>, after assets/css/style.css ===================== -->
+<style>
+  /* The header band is now drawn inside the widget, so the card clips it to its rounded corners. */
+  #apply.hero__slot{overflow:hidden}
+  #apply.hero__slot>[data-eduleap-widget]{border-radius:20px}
+  /* Hide the unstyled vendor form until the theme has run (shown after 3 s regardless). */
+  #apply [data-eduleap-widget]:not([data-themed]){opacity:0;animation:enq-show 0s 3s forwards}
+  @keyframes enq-show{to{opacity:1}}
+  #apply.hero__slot:has(>[data-eduleap-widget]:not([data-themed])){min-height:520px}
+  #apply.hero__slot:has(>[data-eduleap-widget]:not([data-themed]))::before{content:"Loading enquiry form…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted,#6B7690);font-size:14px;animation:enq-clear 0s 3s forwards}
+  @keyframes enq-clear{to{visibility:hidden}}
+</style>

@@ -4,10 +4,28 @@
   "label": "",
   "depts": [],
   "form": {
-   "type": "npf",
-   "live": true,
-   "key": "92ea1d626be649723be7a933c066ddf8",
-   "height": "610px"
+   "type": "eduleap",
+   "attrs": {
+    "data-widget-key": "admission-2027",
+    "data-tenant": "graphic-era",
+    "data-api-url": "https://leadspan.io/api/leads/ingest/widget",
+    "data-campus": "Graphic Era",
+    "data-theme": "light",
+    "data-primary-color": "#6538D8",
+    "data-title": "Enquire Now",
+    "data-subtitle": "Take the first step towards your future. Speak with an admissions advisor.",
+    "data-button-text": "Submit Inquiry",
+    "data-fields": "lastname,interest,city,state,remarks",
+    "data-scope-level": "institution",
+    "data-institution-id": "b23a2456-c5f8-4662-8196-0370fe396490",
+    "data-redirect-url": "https://geu.ac.in/lp/admissions2027/thankyou.html",
+    "data-success-message": "Thank you! Your information has been received. Our admissions team will be in touch shortly."
+   },
+   "npfBefore": {
+    "type": "npf",
+    "key": "92ea1d626be649723be7a933c066ddf8",
+    "height": "610px"
+   }
   },
   "track": {
    "scripts": [
@@ -650,9 +668,30 @@
    "Mechanical Engineering"
   ],
   "form": {
-   "type": "npf",
-   "key": "647dfd393e579010dd9bd66042418067",
-   "height": "590px"
+   "type": "eduleap",
+   "attrs": {
+    "data-widget-key": "engineering-2027",
+    "data-tenant": "graphic-era",
+    "data-api-url": "https://leadspan.io/api/leads/ingest/widget",
+    "data-campus": "Graphic Era",
+    "data-theme": "light",
+    "data-primary-color": "#6538D8",
+    "data-title": "Enquire Now",
+    "data-subtitle": "Take the first step towards your future. Speak with an admissions advisor.",
+    "data-button-text": "Submit Inquiry",
+    "data-fields": "lastname,interest,city,state,remarks",
+    "data-scope-level": "department",
+    "data-institution-id": "b23a2456-c5f8-4662-8196-0370fe396490",
+    "data-course-type-id": "b472763f-8944-4fb9-9815-4a3fd4de5916",
+    "data-department-id": "7124ab14-7a51-4385-b48a-df5fb0ebf7d4",
+    "data-redirect-url": "https://geu.ac.in/lp/engineering/thankyou.html",
+    "data-success-message": "Thank you! Your information has been received. Our admissions team will be in touch shortly."
+   },
+   "npfBefore": {
+    "type": "npf",
+    "key": "647dfd393e579010dd9bd66042418067",
+    "height": "590px"
+   }
   },
   "track": {
    "scripts": [
@@ -861,11 +900,32 @@
    "Law"
   ],
   "form": {
-   "type": "npf",
-   "live": true,
-   "key": "d790ca2b3422ebe14c4e2fdb04238c65",
-   "height": "540px",
-   "heightWide": "500px"
+   "type": "eduleap",
+   "attrs": {
+    "data-widget-key": "law-2027",
+    "data-tenant": "graphic-era",
+    "data-api-url": "https://leadspan.io/api/leads/ingest/widget",
+    "data-campus": "Graphic Era",
+    "data-theme": "light",
+    "data-primary-color": "#6538D8",
+    "data-title": "Enquire Now",
+    "data-subtitle": "Take the first step towards your future. Speak with an admissions advisor.",
+    "data-button-text": "Submit Inquiry",
+    "data-fields": "lastname,interest,city,state,remarks",
+    "data-scope-level": "department",
+    "data-institution-id": "b23a2456-c5f8-4662-8196-0370fe396490",
+    "data-course-type-id": "b472763f-8944-4fb9-9815-4a3fd4de5916",
+    "data-scoped-campus-id": "30890ee4-323f-4b9d-a3df-9da45024a133",
+    "data-department-id": "a6d96e65-ac6f-50d2-9ee9-ae37ebee2627",
+    "data-redirect-url": "https://geu.ac.in/lp/law/thankyou.html",
+    "data-success-message": "Thank you! Your information has been received. Our admissions team will be in touch shortly."
+   },
+   "npfBefore": {
+    "type": "npf",
+    "key": "d790ca2b3422ebe14c4e2fdb04238c65",
+    "height": "540px",
+    "heightWide": "500px"
+   }
   },
   "track": {
    "scripts": [
@@ -922,11 +982,31 @@
    "Managements"
   ],
   "form": {
-   "type": "npf",
-   "live": true,
-   "key": "cfeba00db1c68a1bcb17f6659bbe6a71",
-   "height": "540px",
-   "heightWide": "500px",
+   "type": "eduleap",
+   "attrs": {
+    "data-widget-key": "mab-2027",
+    "data-tenant": "graphic-era",
+    "data-api-url": "https://leadspan.io/api/leads/ingest/widget",
+    "data-campus": "Graphic Era",
+    "data-theme": "light",
+    "data-primary-color": "#6538D8",
+    "data-title": "Enquire Now",
+    "data-subtitle": "Take the first step towards your future. Speak with an admissions advisor.",
+    "data-button-text": "Submit Inquiry",
+    "data-fields": "lastname,interest,city,state,remarks",
+    "data-scope-level": "department",
+    "data-institution-id": "b23a2456-c5f8-4662-8196-0370fe396490",
+    "data-scoped-campus-id": "30890ee4-323f-4b9d-a3df-9da45024a133",
+    "data-department-id": "3b6d3cfc-dbc0-492a-b771-4349eb2a9e46",
+    "data-redirect-url": "https://geu.ac.in/lp/mba/thankyou.html",
+    "data-success-message": "Thank you! Your information has been received. Our admissions team will be in touch shortly."
+   },
+   "npfBefore": {
+    "type": "npf",
+    "key": "cfeba00db1c68a1bcb17f6659bbe6a71",
+    "height": "540px",
+    "heightWide": "500px"
+   },
    "eduleapBefore": {
     "data-widget-key": "mba-landing-page",
     "data-tenant": "graphic-era",
