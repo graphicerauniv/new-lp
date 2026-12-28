@@ -184,12 +184,10 @@
       header.appendChild(list);
     }
 
-    if (host.getAttribute('data-geu-copy') !== 'widget') {
-      root.querySelectorAll('.el-title, .el-subtitle, .el-success-title, #btnLabel').forEach(function (node) {
-        var next = TEXT[node.textContent.trim()];
-        if (next) node.textContent = next;
-      });
-    }
+    root.querySelectorAll('.el-title, .el-subtitle, .el-success-title, #btnLabel').forEach(function (node) {
+      var next = TEXT[node.textContent.trim()];
+      if (next) node.textContent = next;
+    });
 
     root.querySelectorAll('input[name], textarea[name], select').forEach(function (field) {
       var hint = HINTS[field.getAttribute('name') || field.getAttribute('data-academic-field')];

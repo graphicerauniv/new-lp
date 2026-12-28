@@ -169,9 +169,9 @@ function formEduleap(d) {
   const f = d.p.form;
   const attrs = Object.entries(f.attrs).map(([k, v]) => `\n             ${k}="${esc(v)}"`).join('');
   const facts = (d.c.facts || DEFAULT_FACTS).join('|');
-  const thankyou = (f.useWidgetSettings && f.attrs['data-redirect-url']) || `/lp/${d.slug}/thankyou.html`;
+  const thankyou = (f.useWidgetRedirect && f.attrs['data-redirect-url']) || `/lp/${d.slug}/thankyou.html`;
   return `<!-- LeadSpan Lead Capture Widget: ${esc(f.attrs['data-widget-key'])} (themed by /lp/assets/v2/js/enquiry-theme.js) -->
-        <div data-eduleap-widget="true"${attrs}${f.useWidgetSettings ? '\n             data-geu-copy="widget"' : ''}
+        <div data-eduleap-widget="true"${attrs}
              data-geu-badge="${esc(d.name ? `${d.name} · ${SESSION}` : `Admissions ${SESSION}`)}"
              data-geu-facts="${esc(facts)}"
              data-thankyou="${esc(thankyou)}">

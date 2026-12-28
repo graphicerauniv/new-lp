@@ -17,8 +17,8 @@ node _build/build.js admissions2027
 ## LeadSpan enquiry form
 
 The hero card (`#apply`) embeds the institution-wide `admission-2027` widget for Graphic Era.
-It uses the same responsive card styling as MBA and law. With `form.useWidgetSettings` enabled,
-LeadSpan supplies the heading, subtitle and button label.
+It uses the MBA and law form theme, including the “Start your enquiry” heading, counsellor callback
+message and “Submit” button. LeadSpan supplies the institution-wide programme choices.
 
 ## Thank-you page
 

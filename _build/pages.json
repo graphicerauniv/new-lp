@@ -5,7 +5,7 @@
   "depts": [],
   "form": {
    "type": "eduleap",
-   "useWidgetSettings": true,
+   "useWidgetRedirect": true,
    "attrs": {
     "data-widget-key": "admission-2027",
     "data-tenant": "graphic-era",
